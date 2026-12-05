@@ -1,0 +1,45 @@
+# Matriz QA (AGENTS.md §4). Credenciales desde ../.env (ver .env.example)
+# Uso: docker compose --env-file ../.env up -d
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wp
+  WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?define WORDPRESS_DB_PASSWORD en .env}
+  WORDPRESS_DEBUG: "1"
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_DEBUG_LOG', true);
+    define('WP_DEBUG_DISPLAY', false);
+    define('SCRIPT_DEBUG', true);
+
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?define MYSQL_ROOT_PASSWORD en .env}
+      MYSQL_USER: wp
+      MYSQL_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      MYSQL_DATABASE: wp_latest
+    volumes: [db_data:/var/lib/mysql, ./scripts/init-dbs.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+
+  wp-latest:
+    image: wordpress:6.7-php8.2-apache
+    depends_on: [db]
+    ports: ["8081:80"]
+    environment: { <<: *wp-env, WORDPRESS_DB_NAME: wp_latest }
+    volumes: &plugin ["../plugin-wordpress/pressvitals-pay-with-codi:/var/www/html/wp-content/plugins/pressvitals-pay-with-codi"]
+
+  wp-previous:
+    image: wordpress:6.6-php8.1-apache
+    depends_on: [db]
+    ports: ["8082:80"]
+    environment: { <<: *wp-env, WORDPRESS_DB_NAME: wp_previous }
+    volumes: *plugin
+
+  wp-woo:
+    image: wordpress:6.7-php8.2-apache
+    depends_on: [db]
+    ports: ["8083:80"]
+    environment: { <<: *wp-env, WORDPRESS_DB_NAME: wp_woo }
+    volumes: *plugin
+
+volumes:
+  db_data:

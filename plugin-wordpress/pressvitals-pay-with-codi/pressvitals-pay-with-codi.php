@@ -1,0 +1,46 @@
+<?php
+/**
+ * Plugin Name:       PressVitals Pay with CoDi
+ * Description:       Cobros CoDi® sin comisiones (API Pey + AWS Serverless) para WordPress y WooCommerce.
+ * Version:           1.0.0
+ * Requires at least: 6.5
+ * Requires PHP:      8.1
+ * Author:            PressVitals
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       pressvitals-pay-with-codi
+ *
+ * @package PressVitalsPayWithCoDi
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'PVC_VERSION', '1.0.0' );
+define( 'PVC_DIR', plugin_dir_path( __FILE__ ) );
+define( 'PVC_URL', plugin_dir_url( __FILE__ ) );
+
+require_once PVC_DIR . 'includes/class-pvc-aws-client.php';
+require_once PVC_DIR . 'includes/class-pvc-rest-api.php';
+require_once PVC_DIR . 'includes/class-pvc-shortcode.php';
+require_once PVC_DIR . 'includes/class-pvc-admin-settings.php';
+
+add_action(
+	'plugins_loaded',
+	static function () {
+		PVC_Admin_Settings::init();
+		PVC_REST_API::init();
+		PVC_Shortcode::init();
+		if ( class_exists( 'WooCommerce' ) && class_exists( 'WC_Payment_Gateway' ) ) {
+			require_once PVC_DIR . 'includes/class-wc-gateway-pvc-codi.php';
+			add_filter(
+				'woocommerce_payment_gateways',
+				static function ( $gateways ) {
+					$gateways[] = 'WC_Gateway_PVC_CoDi';
+					return $gateways;
+				}
+			);
+		}
+	}
+);

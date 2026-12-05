@@ -1,0 +1,10 @@
+.pvc-box{max-width:360px;margin:1rem auto;padding:1.25rem;border:1px solid #d9dee3;border-radius:12px;text-align:center;font-family:inherit}
+.pvc-price{font-weight:600;font-size:1.1rem;margin:0 0 .75rem}
+.pvc-btn{background:#0b6b3a;color:#fff;border:0;border-radius:8px;padding:.75rem 1.25rem;font-size:1rem;cursor:pointer;min-height:44px}
+.pvc-btn:disabled{opacity:.6;cursor:default}
+.pvc-panel{min-height:1px;margin-top:1rem}
+.pvc-qr{width:240px;height:240px;max-width:100%;image-rendering:pixelated}
+.pvc-timer{font-variant-numeric:tabular-nums;color:#555}
+.pvc-paid{color:#0b6b3a;font-size:1.25rem;font-weight:700;animation:pvc-pop .4s ease-out}
+.pvc-error{color:#b32d2e}
+@keyframes pvc-pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}

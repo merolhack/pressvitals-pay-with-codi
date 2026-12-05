@@ -1,0 +1,5 @@
+{
+  "app": "python3 app.py",
+  "watch": { "exclude": ["README.md", "cdk*.json", "**/__pycache__", "tests"] },
+  "context": {}
+}

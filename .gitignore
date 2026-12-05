@@ -46,3 +46,19 @@ wp-config.php
 # Note: If you wish to whitelist themes,
 # uncomment the next line
 #/wp-content/themes
+
+# Windows NTFS metadata
+*:Zone.Identifier
+*Zone.Identifier
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python/CDK/Node
+.venv/
+__pycache__/
+cdk.out/
+node_modules/
+.pytest_cache/
