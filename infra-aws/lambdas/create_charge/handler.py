@@ -64,9 +64,12 @@ def handler(event: Dict[str, Any], _context: Any = None) -> Dict[str, Any]:
             "numRef": _num_ref(req["wp_order_id"]),
             "metadata": {"charge_id": charge_id, "wp_order_id": req["wp_order_id"]},
         }
-        bank = os.environ.get("PEY_BANK_ACCOUNT_ID", "")
-        if bank:
+        bank = os.environ.get("PEY_BANK_ACCOUNT_ID", "").strip()
+        # bankAccountId debe ser un ULID (26 chars); si no lo es (placeholder), se omite y Pey usa la cuenta de la API key.
+        if re.fullmatch(r"[0-9A-HJKMNP-TV-Z]{26}", bank.upper()):
             common["bankAccountId"] = bank
+        elif bank:
+            print(json.dumps({"warn": "PEY_BANK_ACCOUNT_ID ignorado: no es un ULID"}))
         if req["phone"]:
             pey = pey_call("POST", "/codi/pn", {**common, "phoneNumber": req["phone"]})
             mode, pey_ref, qr = "push", str(pey["transactionId"]), ""

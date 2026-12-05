@@ -15,6 +15,12 @@ confidence: medium
 - No hay llave de idempotencia: no reintentar POST a ciegas.
 - Webhooks (Standard Webhooks): eventos `codi.qr.payment_received` (incluye `codiQrId`, `transactionId`, amount, concept, numRef) y `codi.pn.payment_received`. Firma: base64(HMAC-SHA256(base64decode(secret sin `whsec_`), `{webhook-id}.{webhook-timestamp}.{raw_body}`)), cabecera `webhook-signature: v1,<sig>`. Deduplicar por `webhook-id`.
 
+## Hallazgos de la primera prueba real (2026-12-05)
+- Endpoint `POST /codi/qr`, `Authorization: Bearer`, `amount` numerico en pesos: **confirmados** (Pey los acepta y valida el body).
+- `404` ("Pey respondio 404"): causado por enviar `bankAccountId` con un valor placeholder. Solo enviarlo si es un ULID real (la Lambda ya lo valida); vacio = cuenta CoDi de la API key.
+- `400 INVALID_STATE "API key does not have CoDi enabled"`: la API key no tiene cuenta de pago tipo `codi` activa. Se resuelve en portal.pey.mx (Finance > CoDi): el alta con Banxico tarda hasta 5 dias habiles; Pey ofrece una cuenta de prueba de activacion inmediata.
+- La Lambda ahora registra en CloudWatch `pey_error` con metodo, ruta, claves del request y respuesta (sin secretos).
+
 ## Supuestos pendientes de verificar en el primer cobro real
 - Forma exacta del envelope (`type`+`data` vs plano): el handler acepta ambos.
 - Si `metadata` regresa en el webhook: no se depende de ello; se mapea por `pey_ref` (IDC / transactionId) via GSI `PeyRefIndex`.

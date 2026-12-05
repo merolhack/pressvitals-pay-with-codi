@@ -114,6 +114,9 @@ def pey_call(method: str, path: str, body: Optional[dict] = None) -> Dict[str, A
         with urllib.request.urlopen(req, timeout=8) as resp:  # noqa: S310
             return json.loads(resp.read(), parse_float=Decimal)
     except urllib.error.HTTPError as exc:
+        detail = exc.read(300).decode("utf-8", "replace")
+        print(json.dumps({"pey_error": exc.code, "method": method, "path": path,
+                          "request_keys": sorted((body or {}).keys()), "response": detail}))
         raise HttpError(502, f"Pey respondio {exc.code}")
     except urllib.error.URLError:
         raise HttpError(504, "No se pudo contactar a Pey")
