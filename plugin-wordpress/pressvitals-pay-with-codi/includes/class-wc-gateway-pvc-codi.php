@@ -87,11 +87,15 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 	}
 
 	public static function on_payment( array $payload ): void {
-		$order = wc_get_order( absint( $payload['wp_order_id'] ?? 0 ) );
+		$orders = wc_get_orders(
+			array(
+				'limit'      => 1,
+				'meta_key'   => '_pvc_charge_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value' => sanitize_text_field( $payload['charge_id'] ?? '' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			)
+		);
+		$order  = $orders ? $orders[0] : null;
 		if ( ! $order || 'pvc_codi' !== $order->get_payment_method() || $order->is_paid() ) {
-			return;
-		}
-		if ( $order->get_meta( '_pvc_charge_id' ) !== ( $payload['charge_id'] ?? '' ) ) {
 			return;
 		}
 		$order->payment_complete( sanitize_text_field( $payload['charge_id'] ) );

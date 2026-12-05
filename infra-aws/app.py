@@ -8,6 +8,6 @@ from stacks.pey_codi_stack import PeyCodiStack
 app = cdk.App()
 PeyCodiStack(app, "PeyCodiStack", env=cdk.Environment(
     account=os.environ.get("CDK_DEFAULT_ACCOUNT"),
-    region=os.environ.get("CDK_DEFAULT_REGION", "us-east-1"),
+    region=os.environ.get("CDK_DEFAULT_REGION", "us-east-2"),
 ))
 app.synth()

@@ -12,7 +12,7 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lambdas"))
 os.environ.update({"WP_SHARED_SECRET": "s3cret", "TABLE_NAME": "t", "PEY_API_KEY": "k",
                    "PEY_WEBHOOK_SECRET": "whsec_" + base64.b64encode(b"key").decode(),
-                   "AWS_DEFAULT_REGION": "us-east-1"})
+                   "AWS_DEFAULT_REGION": "us-east-2"})
 
 from shared import common  # noqa: E402
 from create_charge import handler as create  # noqa: E402

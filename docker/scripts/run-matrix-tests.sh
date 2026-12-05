@@ -15,6 +15,6 @@ for svc in wp-latest wp-previous wp-woo; do
   [ "$svc" = "wp-woo" ] && $C wp plugin install woocommerce --version=10.3.0 --activate 2>&1 | tail -1
   $C wp plugin activate pressvitals-pay-with-codi 2>&1 | tail -1
   $C wp eval 'echo do_shortcode("[pressvitals_codi_pay amount=\"0.01\" concept=\"QA\" reference=\"1\"]") ? "shortcode ok\n" : "shortcode FAIL\n";'
-  if $C test -s wp-content/debug.log; then echo "debug.log CON ERRORES"; $C cat wp-content/debug.log | head -20; fail=1; else echo "debug.log limpio"; fi
+  if $C bash -c 'grep -vE "Automatic (plugin |theme )?updates" wp-content/debug.log 2>/dev/null | grep -q .'; then echo "debug.log CON ERRORES"; $C cat wp-content/debug.log | head -20; fail=1; else echo "debug.log limpio"; fi
 done
 exit $fail

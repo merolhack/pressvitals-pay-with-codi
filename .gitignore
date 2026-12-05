@@ -62,3 +62,7 @@ __pycache__/
 cdk.out/
 node_modules/
 .pytest_cache/
+
+# Claves de acceso AWS descargadas
+*accessKeys*.csv
+*_accessKeys.csv

@@ -86,7 +86,21 @@ class PVC_REST_API {
 		if ( is_wp_error( $res ) ) {
 			return $res;
 		}
+		// El estado PAID viene de AWS (firmado). Sirve de respaldo si el callback no alcanza a WordPress (p. ej. localhost).
+		if ( 200 === $res['code'] && 'PAID' === ( $res['data']['status'] ?? '' ) ) {
+			self::complete( array( 'charge_id' => (string) $request['id'], 'status' => 'PAID', 'amount_mxn' => $res['data']['amount_mxn'] ?? '' ) );
+		}
 		return new WP_REST_Response( $res['data'], $res['code'] );
+	}
+
+	/** Dispara la acción una sola vez por cobro (webhook y polling pueden coincidir). */
+	public static function complete( array $payload ): void {
+		$key = 'pvc_done_' . md5( (string) $payload['charge_id'] );
+		if ( get_transient( $key ) ) {
+			return;
+		}
+		set_transient( $key, 1, DAY_IN_SECONDS );
+		do_action( 'pressvitals_codi_payment_completed', $payload );
 	}
 
 	public static function webhook( WP_REST_Request $request ) {
@@ -101,7 +115,7 @@ class PVC_REST_API {
 		if ( ! is_array( $payload ) || empty( $payload['charge_id'] ) ) {
 			return new WP_Error( 'pvc_bad_payload', 'Bad payload', array( 'status' => 400 ) );
 		}
-		do_action( 'pressvitals_codi_payment_completed', $payload );
+		self::complete( $payload );
 		return new WP_REST_Response( array( 'ok' => true ), 200 );
 	}
 }
