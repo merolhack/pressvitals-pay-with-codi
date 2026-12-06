@@ -39,9 +39,9 @@ class PVC_AWS_Client {
 			'method'  => $method,
 			'timeout' => 15,
 			'headers' => array(
-				'Content-Type'             => 'application/json',
-				'X-PressVitals-Timestamp'  => $ts,
-				'X-PressVitals-Signature'  => self::sign( $ts, $body ),
+				'Content-Type'            => 'application/json',
+				'X-PressVitals-Timestamp' => $ts,
+				'X-PressVitals-Signature' => self::sign( $ts, $body ),
 			),
 		);
 		if ( '' !== $body ) {

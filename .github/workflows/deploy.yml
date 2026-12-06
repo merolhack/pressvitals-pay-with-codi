@@ -1,0 +1,63 @@
+# Deploy PressVitals Pay with CoDi to the WordPress.org plugin SVN on each release.
+#
+# One-time setup in the repo (Settings -> Secrets and variables -> Actions):
+#   - SVN_USERNAME : WordPress.org committer username
+#   - SVN_PASSWORD : WordPress.org account password
+#
+# Release flow:
+#   1. Bump the version in pressvitals-pay-with-codi.php (header + PVC_VERSION)
+#      and readme.txt (Stable tag), and add a Changelog entry.
+#   2. Commit, push, and publish a GitHub Release whose tag matches the version (e.g. 1.0.0).
+#   3. The action pushes /trunk, /tags/<version>, and /assets (from .wordpress-org/)
+#      to https://plugins.svn.wordpress.org/pressvitals-pay-with-codi.
+
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths:
+      - '.wordpress-org/**'
+      - 'plugin-wordpress/pressvitals-pay-with-codi/readme.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Push to WordPress.org SVN
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: WordPress Plugin Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: pressvitals-pay-with-codi
+          ASSETS_DIR: .wordpress-org
+          BUILD_DIR: plugin-wordpress/pressvitals-pay-with-codi
+
+  assets:
+    name: Update readme & assets
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: WordPress Plugin Asset Update
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: pressvitals-pay-with-codi
+          ASSETS_DIR: .wordpress-org
+          BUILD_DIR: plugin-wordpress/pressvitals-pay-with-codi
+          IGNORE_OTHER_FILES: 'true'

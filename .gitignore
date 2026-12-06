@@ -66,3 +66,6 @@ node_modules/
 # Claves de acceso AWS descargadas
 *accessKeys*.csv
 *_accessKeys.csv
+
+# Build artifacts
+/dist/

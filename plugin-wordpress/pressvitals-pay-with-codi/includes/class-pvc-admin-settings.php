@@ -42,7 +42,7 @@ class PVC_Admin_Settings {
 		check_admin_referer( 'pvc_test' );
 		$res = PVC_AWS_Client::get_status( 'connection-test' );
 		// 404 firmado = AWS alcanzado y secreto válido; 401 = secreto incorrecto.
-		$ok  = ! is_wp_error( $res ) && 404 === $res['code'];
+		$ok = ! is_wp_error( $res ) && 404 === $res['code'];
 		wp_safe_redirect( add_query_arg( 'pvc_test', $ok ? 'ok' : 'fail', admin_url( 'options-general.php?page=pvc-settings' ) ) );
 		exit;
 	}
@@ -63,15 +63,21 @@ class PVC_Admin_Settings {
 			<form method="post" action="options.php">
 				<?php settings_fields( 'pvc' ); ?>
 				<table class="form-table" role="presentation">
-					<tr><th><label for="pvc_api_url">URL de API Gateway</label></th>
+					<tr><th><label for="pvc_api_url"><?php esc_html_e( 'URL de API Gateway', 'pressvitals-pay-with-codi' ); ?></label></th>
 						<td><input class="regular-text" id="pvc_api_url" name="pvc_api_url" type="url" value="<?php echo esc_attr( get_option( 'pvc_api_url', '' ) ); ?>"></td></tr>
-					<tr><th><label for="pvc_shared_secret">Secret Key compartida</label></th>
+					<tr><th><label for="pvc_shared_secret"><?php esc_html_e( 'Secret Key compartida', 'pressvitals-pay-with-codi' ); ?></label></th>
 						<td><input class="regular-text" id="pvc_shared_secret" name="pvc_shared_secret" type="password" autocomplete="new-password" value="<?php echo esc_attr( get_option( 'pvc_shared_secret', '' ) ); ?>">
-						<p class="description">Alternativa: <code>define( 'PVC_SHARED_SECRET', getenv( 'WP_SHARED_SECRET' ) );</code> en wp-config.php.</p></td></tr>
-					<tr><th>Modo</th>
+						<p class="description">
+							<?php
+							echo wp_kses_post(
+								__( 'Alternativa: <code>define( \'PVC_SHARED_SECRET\', getenv( \'WP_SHARED_SECRET\' ) );</code> en wp-config.php.', 'pressvitals-pay-with-codi' )
+							);
+							?>
+						</p></td></tr>
+					<tr><th><?php esc_html_e( 'Modo', 'pressvitals-pay-with-codi' ); ?></th>
 						<td><select name="pvc_mode">
-							<option value="qr" <?php selected( get_option( 'pvc_mode', 'qr' ), 'qr' ); ?>>QR CoDi®</option>
-							<option value="push" <?php selected( get_option( 'pvc_mode', 'qr' ), 'push' ); ?>>Push al celular</option>
+							<option value="qr" <?php selected( get_option( 'pvc_mode', 'qr' ), 'qr' ); ?>><?php esc_html_e( 'QR CoDi®', 'pressvitals-pay-with-codi' ); ?></option>
+							<option value="push" <?php selected( get_option( 'pvc_mode', 'qr' ), 'push' ); ?>><?php esc_html_e( 'Push al celular', 'pressvitals-pay-with-codi' ); ?></option>
 						</select></td></tr>
 				</table>
 				<?php submit_button(); ?>

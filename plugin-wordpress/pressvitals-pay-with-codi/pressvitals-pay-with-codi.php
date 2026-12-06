@@ -3,12 +3,13 @@
  * Plugin Name:       PressVitals Pay with CoDi
  * Description:       Cobros CoDi® sin comisiones (API Pey + AWS Serverless) para WordPress y WooCommerce.
  * Version:           1.0.0
- * Requires at least: 6.5
- * Requires PHP:      8.1
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
  * Author:            PressVitals
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       pressvitals-pay-with-codi
+ * Domain Path:       /languages
  *
  * @package PressVitalsPayWithCoDi
  */

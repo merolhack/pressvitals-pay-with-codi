@@ -19,13 +19,14 @@ class PVC_Shortcode {
 		$atts = shortcode_atts(
 			array(
 				'amount'    => '99.00',
-				'concept'   => 'Pago',
+				'concept'   => __( 'Pago', 'pressvitals-pay-with-codi' ),
 				'reference' => '',
 				'label'     => __( 'Pagar con CoDi®', 'pressvitals-pay-with-codi' ),
 			),
 			$atts,
 			'pressvitals_codi_pay'
 		);
+
 		$amount  = number_format( (float) $atts['amount'], 2, '.', '' );
 		$concept = sanitize_text_field( $atts['concept'] );
 		$ref     = sanitize_text_field( $atts['reference'] );

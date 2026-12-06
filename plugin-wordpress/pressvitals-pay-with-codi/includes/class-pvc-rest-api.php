@@ -88,7 +88,13 @@ class PVC_REST_API {
 		}
 		// El estado PAID viene de AWS (firmado). Sirve de respaldo si el callback no alcanza a WordPress (p. ej. localhost).
 		if ( 200 === $res['code'] && 'PAID' === ( $res['data']['status'] ?? '' ) ) {
-			self::complete( array( 'charge_id' => (string) $request['id'], 'status' => 'PAID', 'amount_mxn' => $res['data']['amount_mxn'] ?? '' ) );
+			self::complete(
+				array(
+					'charge_id'  => (string) $request['id'],
+					'status'     => 'PAID',
+					'amount_mxn' => $res['data']['amount_mxn'] ?? '',
+				)
+			);
 		}
 		return new WP_REST_Response( $res['data'], $res['code'] );
 	}

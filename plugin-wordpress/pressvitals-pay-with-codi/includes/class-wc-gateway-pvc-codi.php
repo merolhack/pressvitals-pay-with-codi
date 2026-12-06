@@ -13,13 +13,13 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 
 	public function __construct() {
 		$this->id                 = 'pvc_codi';
-		$this->method_title       = 'Pagar con CoDi® (Pey)';
+		$this->method_title       = __( 'Pagar con CoDi® (Pey)', 'pressvitals-pay-with-codi' );
 		$this->method_description = __( 'Cobros CoDi® sin comisiones vía AWS + Pey.', 'pressvitals-pay-with-codi' );
 		$this->has_fields         = false;
 		$this->supports           = array( 'products' );
 		$this->init_form_fields();
 		$this->init_settings();
-		$this->title       = $this->get_option( 'title', 'Pagar con CoDi®' );
+		$this->title       = $this->get_option( 'title', __( 'Pagar con CoDi®', 'pressvitals-pay-with-codi' ) );
 		$this->description = $this->get_option( 'description', __( 'Paga escaneando un QR con tu app bancaria.', 'pressvitals-pay-with-codi' ) );
 		$this->enabled     = $this->get_option( 'enabled', 'no' );
 
@@ -30,9 +30,22 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 
 	public function init_form_fields(): void {
 		$this->form_fields = array(
-			'enabled'     => array( 'title' => __( 'Activar', 'pressvitals-pay-with-codi' ), 'type' => 'checkbox', 'label' => 'CoDi®', 'default' => 'no' ),
-			'title'       => array( 'title' => __( 'Título', 'pressvitals-pay-with-codi' ), 'type' => 'text', 'default' => 'Pagar con CoDi®' ),
-			'description' => array( 'title' => __( 'Descripción', 'pressvitals-pay-with-codi' ), 'type' => 'textarea', 'default' => '' ),
+			'enabled'     => array(
+				'title'   => __( 'Activar', 'pressvitals-pay-with-codi' ),
+				'type'    => 'checkbox',
+				'label'   => __( 'CoDi®', 'pressvitals-pay-with-codi' ),
+				'default' => 'no',
+			),
+			'title'       => array(
+				'title'   => __( 'Título', 'pressvitals-pay-with-codi' ),
+				'type'    => 'text',
+				'default' => __( 'Pagar con CoDi®', 'pressvitals-pay-with-codi' ),
+			),
+			'description' => array(
+				'title'   => __( 'Descripción', 'pressvitals-pay-with-codi' ),
+				'type'    => 'textarea',
+				'default' => '',
+			),
 		);
 	}
 
@@ -41,7 +54,8 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 		$res   = PVC_AWS_Client::create_charge(
 			array(
 				'amount'      => number_format( (float) $order->get_total(), 2, '.', '' ),
-				'concept'     => 'Pedido ' . $order->get_order_number(),
+				/* translators: %s: WooCommerce order number. */
+				'concept'     => sprintf( __( 'Pedido %s', 'pressvitals-pay-with-codi' ), $order->get_order_number() ),
 				'wp_order_id' => (string) $order->get_id(),
 				'phone'       => 'push' === get_option( 'pvc_mode', 'qr' ) ? preg_replace( '/\D/', '', (string) $order->get_billing_phone() ) : '',
 			)
@@ -55,7 +69,10 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 		$order->update_meta_data( '_pvc_mode', sanitize_key( $res['data']['mode'] ?? 'qr' ) );
 		$order->update_status( 'on-hold', __( 'Esperando pago CoDi®.', 'pressvitals-pay-with-codi' ) );
 		$order->save();
-		return array( 'result' => 'success', 'redirect' => $order->get_checkout_payment_url( true ) );
+		return array(
+			'result'   => 'success',
+			'redirect' => $order->get_checkout_payment_url( true ),
+		);
 	}
 
 	public function receipt_page( $order_id ): void {
@@ -99,6 +116,7 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 			return;
 		}
 		$order->payment_complete( sanitize_text_field( $payload['charge_id'] ) );
-		$order->add_order_note( sprintf( 'CoDi® confirmado. Charge: %s', esc_html( $payload['charge_id'] ) ) );
+		/* translators: %s: CoDi charge ID. */
+		$order->add_order_note( sprintf( __( 'CoDi® confirmado. Charge: %s', 'pressvitals-pay-with-codi' ), esc_html( $payload['charge_id'] ) ) );
 	}
 }

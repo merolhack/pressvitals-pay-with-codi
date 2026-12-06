@@ -1,0 +1,34 @@
+# Files and directories excluded from WordPress.org SVN / ZIP distribution.
+# Honored by 10up/action-wordpress-plugin-deploy and scripts/build-zip.py.
+
+/.git
+/.github
+/.distignore
+/.gitignore
+/.gitattributes
+/.wordpress-org
+/AGENTS.md
+/PLAN.md
+/HISTORY.md
+/README.md
+/phpcs.xml
+/infra-aws
+/docker
+/tests
+/wiki
+/scripts
+/dist
+
+.env
+.env.*
+*.zip
+*.log
+*.sh
+*.bak
+*.map
+*Zone.Identifier*
+*accessKeys*.csv
+__pycache__
+.venv
+cdk.out
+node_modules
