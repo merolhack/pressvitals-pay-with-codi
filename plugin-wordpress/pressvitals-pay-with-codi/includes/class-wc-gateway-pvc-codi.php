@@ -68,7 +68,7 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 		$order->update_meta_data( '_pvc_qr_image', is_string( $res['data']['qr_image'] ?? null ) ? $res['data']['qr_image'] : '' );
 		$order->update_meta_data( '_pvc_mode', sanitize_key( $res['data']['mode'] ?? 'qr' ) );
 		$order->update_meta_data( '_pvc_expires_at', absint( $res['data']['expires_at'] ?? 0 ) );
-		$order->update_status( 'on-hold', __( 'Esperando pago CoDi®.', 'pressvitals-pay-with-codi' ) );
+		$order->update_status( 'pending', __( 'Esperando pago CoDi®.', 'pressvitals-pay-with-codi' ) );
 		$order->save();
 		return array(
 			'result'   => 'success',
