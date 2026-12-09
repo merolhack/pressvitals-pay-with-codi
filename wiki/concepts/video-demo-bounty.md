@@ -39,3 +39,9 @@ confidence: high
 ## 5. Automatización de captura con MCP (`chrome-devtools` + `ffmpeg-avtool`)
 - **Captura por pestaña (`chrome-devtools`):** `screencast_start(pageId, filePath)` y `screencast_stop(pageId)` graban archivos `.mp4` directamente mientras el agente navega y hace clic por escena (evita exponer otras pestañas personales).
 - **Edición y ensamblado (`ffmpeg-avtool`):** `concat_videos`, `image_to_video` (ej. comprobante CoDi® del Pedido `#18` o diagramas) y `ffmpeg_raw` permiten unir los clips de pantalla real, b-roll de Veo 3 y pista de voz en un `.mp4` final 1080p.
+
+## 6. Pipeline ejecutado y lecciones aprendidas (Video 1080p verificado)
+- **Entregable final:** `dist/video-demo/pressvitals-pay-with-codi-demo-1080p.mp4` (`1920x1080`, `30 fps`, H.264 + AAC `192k` `48 kHz`, `104.20 s`, `5.54 MB`, ignorado bajo `/dist/`).
+- **Grabación `chrome-devtools` en WSL:** `screencast_start(pageId)` rechaza rutas `filePath` explícitas cuando el workspace es UNC de WSL; omitir `filePath` graba en `mkdtemp` y permite copiar el `.mp4` al terminar `screencast_stop`.
+- **Fallback B-roll cuando Veo 3 devuelve 404:** Usar escenas HTML/CSS/SVG en **`100vw × 100vh`** (no `1920px` fijos, que se recortan en pantallas con escalado DPI 125% de Windows) y tarjetas compactas (`220px`) para evitar recortes laterales como el de `DynamoDB`.
+- **Recorte de tiempos muertos y prueba bancaria real:** Detectar el instante exacto de transición `order-pay` → `Order received` con `ffmpeg -vf "select=gt(scene,0.12),showinfo"` y componer lado a lado las capturas reales del comprobante bancario CoDi® (Pedido `#20`, `$0.01 MXN`, Folio `353e2b3ba335897be0c0`) sobre lienzo `#0f172a`.
