@@ -70,6 +70,7 @@ Ninguna funcionalidad del plugin se considera terminada hasta pasar validación 
      * Escape de todas las salidas (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`).
      * Uso obligatorio de `wp_remote_post` / `wp_remote_get` (nunca `curl` nativo en PHP).
      * Verificación de `nonce` y `current_user_can( 'manage_options' )` en ajustes de administración.
+3. **Limpieza obligatoria post-pruebas:** Al terminar cualquier actividad de pruebas, QA o grabación en Docker, **siempre** detén y elimina los contenedores para liberar espacio y RAM (`docker compose -f docker/docker-compose.yml --env-file .env down --remove-orphans`) y verifica con `docker ps -a` que no queden contenedores residuales.
 
 ---
 

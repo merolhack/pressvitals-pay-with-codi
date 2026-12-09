@@ -15,3 +15,4 @@
 ## [2026-12-09] video+qa | Video demo 1080p ensamblado en dist/video-demo/pressvitals-pay-with-codi-demo-1080p.mp4 (1:42 min, H.264 + AAC, voiceover es-MX-JorgeNeural) con B-roll HTML/CSS, AWS Console, pago real CoDi $0.01 MXN en WooCommerce (Pedido #20), Shortcode standalone y QA 12/12 passed
 ## [2026-12-09] audio+qa | Voiceover actualizado a Google Cloud TTS (es-US-Chirp3-HD-Orus, LINEAR16 48 kHz) con guión re-puntuado, capturas reales del Pedido #20 en app bancaria, masterización 2-pass (-14 LUFS, alimiter -1.5 dB) y verificación QA automatizada (cero clipping)
 ## [2026-12-09] wiki | Ingesta modular del pipeline de video 1080p (video-demo-bounty.md §6), audio Google Cloud TTS + QA (concepts/audio-tts-qa-pipeline.md) y corrección de dicción/encuadre 0:19 DynamoDB
+## [2026-12-09] rule | AGENTS.md §4: limpieza obligatoria de contenedores Docker al terminar pruebas
