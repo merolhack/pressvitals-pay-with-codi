@@ -10,3 +10,5 @@
 ## [2026-12-09] wiki | Ingesta modular de WooCommerce 10.3+ en Docker (Coming Soon, producto virtual $0.01 MXN, Blocks/HPOS) en wiki/concepts/docker-qa-woocommerce.md
 ## [2026-12-09] test+bdd | Suite BDD Gherkin (tests/bdd/features/*.feature + test_bdd_pagos.py) para Sin WooCommerce y Con WooCommerce; 12/12 pruebas pasando (BDD + AWS Lambdas)
 ## [2026-12-09] verify+fix | Fix estado inicial WooCommerce on-hold -> pending para order-pay; pago real WooCommerce $0.01 MXN verificado end-to-end (Pedido #18 -> processing, order-received)
+## [2026-12-09] wiki+ia | Ingesta modular de bdd-testing-suite.md, video-demo-bounty.md y actualización de wordpress-org-submission.md; salud de ai-router/Groq/NIM/Ollama verificada (todos online)
+## [2026-12-09] ci+wiki | Diagnóstico de GitHub Actions (#1/#2), creación de .github/workflows/ci.yml, acotación de deploy.yml a release/workflow_dispatch e ingesta modular en wiki/concepts/github-actions-ci-cd.md

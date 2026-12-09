@@ -19,6 +19,7 @@ confidence: high
 - **Slug inicial asignado:** `pressvitals-pay-with-codi`.
 - **Automated Plugin Scanning:** `Pass`.
 - **Estado:** `Awaiting Review — This plugin has not yet been reviewed.`
+- **Actualización subida (2026-12-09):** *"New version of PressVitals Pay with CoDi uploaded for review."* con `dist/pressvitals-pay-with-codi-1.0.0.zip` (`18,293` bytes, hash PCP `8482e7ee4e7ff5c8af5ddeabe3d828e7`), incorporando WooCommerce Checkout Blocks + HPOS, estado inicial `pending` para `order-pay`, temporizador de 1 s y `.pot` regenerado (`0` errores / `0` warnings en PCP).
 
 ## Siguientes pasos tras aprobación
 1. Configurar secrets `SVN_USERNAME` y `SVN_PASSWORD` en GitHub.

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  aws-tests:
+    name: AWS Lambda Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install --no-cache-dir pytest boto3
+      - name: Run pytest
+        run: pytest infra-aws/tests/ -v
+
+  plugin-lint-and-zip:
+    name: Plugin Lint, Hygiene & ZIP Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check no Zone.Identifier files
+        run: |
+          if find . -path ./.git -prune -o -name '*:Zone.Identifier' -print | grep -q .; then
+            echo "Found Zone.Identifier files"
+            exit 1
+          fi
+      - name: PHP syntax lint
+        run: find plugin-wordpress/pressvitals-pay-with-codi -name '*.php' -exec php -l {} +
+      - name: JS syntax check
+        run: |
+          for f in plugin-wordpress/pressvitals-pay-with-codi/assets/js/*.js; do
+            node --check "$f"
+          done
+      - name: Build distribution ZIP
+        run: python3 scripts/build-zip.py

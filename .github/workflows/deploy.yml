@@ -16,11 +16,6 @@ name: Deploy to WordPress.org
 on:
   release:
     types: [published]
-  push:
-    branches: [main]
-    paths:
-      - '.wordpress-org/**'
-      - 'plugin-wordpress/pressvitals-pay-with-codi/readme.txt'
   workflow_dispatch:
 
 permissions:
