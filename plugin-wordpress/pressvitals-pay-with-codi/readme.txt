@@ -2,7 +2,7 @@
 Contributors: merolhack
 Tags: codi, payments, mexico, woocommerce, qr
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -19,7 +19,7 @@ Commission-free CoDi payments for WordPress and WooCommerce, powered by a server
 * **Standalone Mode (No WooCommerce Required):** Render dynamic CoDi® QR codes anywhere using the `[pressvitals_codi_pay]` shortcode. Listen to the `pressvitals_codi_payment_completed` action hook to activate memberships, digital downloads, or custom workflows.
 * **Optional WooCommerce Gateway:** Automatically registers **Pagar con CoDi® (Pey)** (`WC_Gateway_PVC_CoDi`) when WooCommerce is active. Supports order status transitions (`on-hold` -> `processing` / `completed`) and records the CoDi® charge ID in order notes.
 * **QR & Push Notifications:** Supports dynamic CoDi® QR codes (with countdown timer and automatic 3-second polling) as well as 10-digit mobile push requests (`/codi/pn`).
-* **Zero-Cost Serverless Backend:** Designed to connect to your own AWS API Gateway + AWS Lambda + Amazon DynamoDB stack (included in the repository under `infra-aws/`), keeping API keys off the WordPress database.
+* **Zero-Cost Serverless Backend:** Designed to connect to your own AWS API Gateway + AWS Lambda + Amazon DynamoDB stack (included in the public repository under [`infra-aws/`](https://github.com/merolhack/pressvitals-pay-with-codi/tree/main/infra-aws)), keeping API keys off the WordPress database.
 * **Cryptographic Security:** Requests between WordPress and AWS are signed with HMAC-SHA256 (`X-PressVitals-Timestamp` + `X-PressVitals-Signature`, 300-second replay window). Frontend shortcode amounts and concepts are tamper-protected with an HMAC token (`wp_salt('auth')`).
 
 = Shortcode Usage =
@@ -36,7 +36,7 @@ add_action( 'pressvitals_codi_payment_completed', function ( array $payload ) {
 
 == Installation ==
 
-1. Deploy the serverless backend in `infra-aws/` using AWS CDK (`cdk deploy`) or use your existing PressVitals CoDi AWS API Gateway endpoint.
+1. Deploy the serverless backend from `infra-aws/` in the public repository (https://github.com/merolhack/pressvitals-pay-with-codi) using AWS CDK (`cdk deploy`), or use your existing PressVitals CoDi AWS API Gateway endpoint.
 2. Upload the `pressvitals-pay-with-codi` folder to `/wp-content/plugins/` or install the ZIP file via **Plugins → Add New**.
 3. Activate **PressVitals Pay with CoDi** in WordPress.
 4. Go to **Settings → PressVitals CoDi**, enter your **API Gateway URL** and **Shared Secret Key** (or define `PVC_SHARED_SECRET` in `wp-config.php`), choose **QR CoDi®** or **Push**, and click **Save Changes**.

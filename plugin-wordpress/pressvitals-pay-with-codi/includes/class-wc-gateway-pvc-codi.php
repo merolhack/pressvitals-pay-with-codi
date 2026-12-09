@@ -67,6 +67,7 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 		$order->update_meta_data( '_pvc_charge_id', sanitize_text_field( $res['data']['charge_id'] ) );
 		$order->update_meta_data( '_pvc_qr_image', is_string( $res['data']['qr_image'] ?? null ) ? $res['data']['qr_image'] : '' );
 		$order->update_meta_data( '_pvc_mode', sanitize_key( $res['data']['mode'] ?? 'qr' ) );
+		$order->update_meta_data( '_pvc_expires_at', absint( $res['data']['expires_at'] ?? 0 ) );
 		$order->update_status( 'on-hold', __( 'Esperando pago CoDi®.', 'pressvitals-pay-with-codi' ) );
 		$order->save();
 		return array(
@@ -90,14 +91,15 @@ class WC_Gateway_PVC_CoDi extends WC_Payment_Gateway {
 					'scan'    => __( 'Escanea el QR con la app de tu banco (CoDi®).', 'pressvitals-pay-with-codi' ),
 					'push'    => __( 'Revisa la notificación en tu celular.', 'pressvitals-pay-with-codi' ),
 					'paid'    => __( '¡Pago recibido!', 'pressvitals-pay-with-codi' ),
-					'expired' => __( 'El cobro expiró. Intenta de nuevo.', 'pressvitals-pay-with-codi' ),
-					'error'   => __( 'No se pudo crear el cobro.', 'pressvitals-pay-with-codi' ),
-					'phone'   => '',
+					'expired'   => __( 'El cobro expiró. Intenta de nuevo.', 'pressvitals-pay-with-codi' ),
+					'error'     => __( 'No se pudo crear el cobro.', 'pressvitals-pay-with-codi' ),
+					'phone'     => '',
+					'remaining' => __( 'Tiempo restante: ', 'pressvitals-pay-with-codi' ),
 				),
 			)
 		);
 		?>
-		<div class="pvc-box" data-charge-id="<?php echo esc_attr( $order->get_meta( '_pvc_charge_id' ) ); ?>" data-mode="<?php echo esc_attr( $order->get_meta( '_pvc_mode' ) ); ?>" data-qr-image="<?php echo esc_attr( $order->get_meta( '_pvc_qr_image' ) ); ?>" data-redirect="<?php echo esc_url( $this->get_return_url( $order ) ); ?>">
+		<div class="pvc-box" data-charge-id="<?php echo esc_attr( $order->get_meta( '_pvc_charge_id' ) ); ?>" data-mode="<?php echo esc_attr( $order->get_meta( '_pvc_mode' ) ); ?>" data-qr-image="<?php echo esc_attr( $order->get_meta( '_pvc_qr_image' ) ); ?>" data-expires-at="<?php echo esc_attr( $order->get_meta( '_pvc_expires_at' ) ); ?>" data-redirect="<?php echo esc_url( $this->get_return_url( $order ) ); ?>">
 			<div class="pvc-panel" aria-live="polite"></div>
 		</div>
 		<?php

@@ -16,6 +16,12 @@
 		panel.appendChild(p);
 	}
 
+	function formatRemaining(sec) {
+		var m = Math.floor(sec / 60);
+		var s = sec % 60;
+		return ('0' + m).slice(-2) + ':' + ('0' + s).slice(-2);
+	}
+
 	function show(box, charge) {
 		var panel = box.querySelector('.pvc-panel');
 		panel.textContent = '';
@@ -32,20 +38,39 @@
 		var timer = document.createElement('p');
 		timer.className = 'pvc-timer';
 		panel.appendChild(timer);
-		var expires = charge.expires_at ? charge.expires_at * 1000 : 0;
-		var poll = setInterval(function () {
-			if (expires) {
-				var left = Math.max(0, Math.floor((expires - Date.now()) / 1000));
-				timer.textContent = Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2);
+		var expires = charge.expires_at ? Number(charge.expires_at) * 1000 : 0;
+		var tick = null;
+		var lastLeft = null;
+		function updateTimer() {
+			var left = Math.max(0, Math.ceil((expires - Date.now()) / 1000));
+			if (left !== lastLeft) {
+				lastLeft = left;
+				timer.textContent = (PVC.i18n.remaining || 'Tiempo restante: ') + formatRemaining(left);
 			}
+			return left;
+		}
+		if (expires > 0) {
+			updateTimer();
+			tick = setInterval(function () {
+				if (updateTimer() <= 0) {
+					clearInterval(tick);
+				}
+			}, 250);
+		}
+		var poll = null;
+		function stopAll() {
+			if (poll) { clearInterval(poll); }
+			if (tick) { clearInterval(tick); }
+		}
+		poll = setInterval(function () {
 			api('/status/' + encodeURIComponent(charge.charge_id)).then(function (res) {
 				var st = res.data && res.data.status;
 				if (st === 'PAID') {
-					clearInterval(poll);
+					stopAll();
 					msg(panel, '✔ ' + PVC.i18n.paid, 'pvc-paid');
 					if (box.dataset.redirect) { window.location.href = box.dataset.redirect; }
 				} else if (st === 'EXPIRED') {
-					clearInterval(poll);
+					stopAll();
 					msg(panel, PVC.i18n.expired, 'pvc-error');
 				}
 			});
@@ -64,7 +89,12 @@
 
 	document.querySelectorAll('.pvc-box').forEach(function (box) {
 		if (box.dataset.chargeId) {
-			show(box, { charge_id: box.dataset.chargeId, mode: box.dataset.mode, qr_image: box.dataset.qrImage });
+			show(box, {
+				charge_id: box.dataset.chargeId,
+				mode: box.dataset.mode,
+				qr_image: box.dataset.qrImage,
+				expires_at: box.dataset.expiresAt ? Number(box.dataset.expiresAt) : 0
+			});
 			return;
 		}
 		var btn = box.querySelector('.pvc-btn');

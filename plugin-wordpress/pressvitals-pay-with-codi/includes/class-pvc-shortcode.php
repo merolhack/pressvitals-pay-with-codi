@@ -44,9 +44,10 @@ class PVC_Shortcode {
 					'scan'    => __( 'Escanea el QR con la app de tu banco (CoDi®).', 'pressvitals-pay-with-codi' ),
 					'push'    => __( 'Revisa la notificación en tu celular.', 'pressvitals-pay-with-codi' ),
 					'paid'    => __( '¡Pago recibido!', 'pressvitals-pay-with-codi' ),
-					'expired' => __( 'El cobro expiró. Intenta de nuevo.', 'pressvitals-pay-with-codi' ),
-					'error'   => __( 'No se pudo crear el cobro.', 'pressvitals-pay-with-codi' ),
-					'phone'   => __( 'Celular (10 dígitos)', 'pressvitals-pay-with-codi' ),
+					'expired'   => __( 'El cobro expiró. Intenta de nuevo.', 'pressvitals-pay-with-codi' ),
+					'error'     => __( 'No se pudo crear el cobro.', 'pressvitals-pay-with-codi' ),
+					'phone'     => __( 'Celular (10 dígitos)', 'pressvitals-pay-with-codi' ),
+					'remaining' => __( 'Tiempo restante: ', 'pressvitals-pay-with-codi' ),
 				),
 			)
 		);
