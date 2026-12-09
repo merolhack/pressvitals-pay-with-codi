@@ -7,7 +7,7 @@
 	var getSetting = window.wc.wcSettings.getSetting;
 	var createElement = window.wp.element.createElement;
 	var decodeEntities = window.wp.htmlEntities ? window.wp.htmlEntities.decodeEntities : function (s) { return s || ''; };
-	var settings = getSetting('pvc_codi_data', {});
+	var settings = getSetting('pvcodi_data', {});
 	var label = decodeEntities(settings.title || 'Pagar con CoDi®');
 	var description = decodeEntities(settings.description || '');
 
@@ -16,7 +16,7 @@
 	}
 
 	registerPaymentMethod({
-		name: 'pvc_codi',
+		name: 'pvcodi',
 		label: createElement('span', null, label),
 		content: createElement(Content, null),
 		edit: createElement(Content, null),

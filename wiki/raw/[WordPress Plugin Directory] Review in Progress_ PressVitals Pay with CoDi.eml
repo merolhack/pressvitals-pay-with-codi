@@ -1,0 +1,526 @@
+Delivered-To: merolhack@gmail.com
+Received: by 2002:a05:7010:6f25:b0:56a:ea2e:23 with SMTP id ex37csp7246519mdb;
+        Wed, 9 Dec 2026 01:00:40 -0800 (PST)
+X-Received: by 2002:a05:620a:454a:b0:93f:365b:42bc with SMTP id af79cd13be357-94ac2e8c380mr336081985a.52.1796806839866;
+        Wed, 09 Dec 2026 01:00:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796806839; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gKDuLyHMZL24WudihTzgF3ovCG+zpaF/5sI/SgqWTxD6VkFwmb+M7XFkTeK5SrUzcY
+         CVIWTBg66MeHklEWdDqT0R8xiFwXWW2pjuUf9K6cQWSzyconGkg7whq8tQCPsp/3Lq/G
+         ycEws2mJ7s1V7dYfY5py/bIgaG9/PW5B5n64swJsJWvW+VFy3P2qkYjxDsEWO5NYZn7d
+         77oQUcj/4Jv+OLqeRVjoSbQv4q3VKaQkSwkjvCFCZ1X+DA7F+pHrNxpdiAKCF5npkCvF
+         K4dGGRWbSyUXNt0KRcAJPjOPAguqg3qxnCadojgtGYH9A1aDREMcJts8ZN7QvOwoBV3F
+         uz8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:date:message-id:cfbl-feedback-id:cfbl-address:subject
+         :to:from:dkim-signature:dkim-signature;
+        bh=jomyHQxTMJIKSDWN7XyhYCkD+WG5QsaNSWqUxsEUlVU=;
+        fh=NUb2FffsfmWwD8Vl2VEt3C/j6kvHCOVmF3MSc0WI46c=;
+        b=fFWjR+b4zn8Q19ogabUeakLBRwJhIUOaLzTHblxAXWHflfd0M5zYUsskQQlDSK/k5A
+         2NNok+HHbFkm+bSK5+iOCw/VpdLIX2RwVZfFRIFleHJ/rEpWL0KnxGFchaN1SC4c9JsW
+         YvbO3C5p76+IsXUo/El8t2P6J9W2eXSEIEqkw+Rfsh1eGjKRn65n4niz1tNMfkp0Dhje
+         9ZBKY7zRHyMQjP9TNu4UADWI2P5alm1V1Kdp35yuRSAHyEqFlcpk/h1qmz6M2MJFyIZJ
+         KC76vQwO6U7TkxCFIOgMrlQR1xneLqL10Pxd7W6/n56BJ9hxlhDPBI/YMjmi77+J8eR0
+         CZJw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@wordpress.org header.s=strong2 header.b=CJ3YsWqu;
+       dkim=pass header.i=@helpscout.net header.s=strong2 header.b=M2FLXNgp;
+       spf=pass (google.com: domain of l195xvpwn8.9vymej55qe+v1@bounce.helpscout.net designates 52.0.20.102 as permitted sender) smtp.mailfrom=l195xvpwn8.9vymej55qe+v1@bounce.helpscout.net;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=wordpress.org
+Return-Path: <l195xvpwn8.9vymej55qe+v1@bounce.helpscout.net>
+Received: from mail4.helpscout.net (mail4.helpscout.net. [52.0.20.102])
+        by mx.google.com with ESMTPS id af79cd13be357-94ac488aeb0si148231085a.500.2026.12.09.01.00.39
+        for <merolhack@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:00:39 -0800 (PST)
+Received-SPF: pass (google.com: domain of l195xvpwn8.9vymej55qe+v1@bounce.helpscout.net designates 52.0.20.102 as permitted sender) client-ip=52.0.20.102;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@wordpress.org header.s=strong2 header.b=CJ3YsWqu;
+       dkim=pass header.i=@helpscout.net header.s=strong2 header.b=M2FLXNgp;
+       spf=pass (google.com: domain of l195xvpwn8.9vymej55qe+v1@bounce.helpscout.net designates 52.0.20.102 as permitted sender) smtp.mailfrom=l195xvpwn8.9vymej55qe+v1@bounce.helpscout.net;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=wordpress.org
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=strong2; d=wordpress.org;
+ h=From:To:Subject:X-Msg-Context:CFBL-Address:CFBL-Feedback-ID:Message-Id:Date:
+ Content-Type:MIME-Version:from:to:subject:reply-to:cc; i=plugins@wordpress.org;
+ bh=jomyHQxTMJIKSDWN7XyhYCkD+WG5QsaNSWqUxsEUlVU=;
+ b=CJ3YsWqu6Xoifeleh4dxo0/Kp6dboWMJ9pMRc+iorM/JvCXP5IagXZrjp7zupRRirxMM6Uhfuj2n
+   tqH34elyIkoljj2nL5Qnl4oKV0PPOrfD0OuSxOBdFxzTDJ92soLaVPhCadlBkD+xrYrq5Gp5xOUz
+   HWs4NXSrHVR1kE29uoTjuPgJtL/9vadMgBMfLetOMSdJPJrl9udVX5kWMN2ZfXyFZhkntzLRyh9o
+   nHFvdq+hWOxQUCRqOGZlrJRrrBAolf1VL/+m1vLzBFOOwEF4TVZMgsNOcpGzGyLMTfx3ShLKuKrL
+   qiNYYDP8Vd+t0gDe5IpRN+U2DTLxR9KqUuxHmw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=strong2; d=helpscout.net;
+ h=From:To:Subject:X-Msg-Context:CFBL-Address:CFBL-Feedback-ID:Message-Id:Date:
+ Content-Type:MIME-Version:from:to:subject:reply-to:cc;
+ bh=jomyHQxTMJIKSDWN7XyhYCkD+WG5QsaNSWqUxsEUlVU=;
+ b=M2FLXNgpR0jKmJUgkkewxmtTYXOjoMJHwSfNKBCpFGPhv3TcSPE2+u6iXWoQfAfKAHbv1+bYsmWW
+   AkRXA9chO11zHlI6eU/hqOSsG+1jbXq31/l5cPStH+jJ2nqOZgqK22ZBc/ANCF2t0LP+bzIyoRWK
+   BZiL4IFdsoTKFZd/LXir08GC0zT2DBC68r26U6lmTrDUSGO/SSo/2QIkcifwNtx9AGnAibCdSSkF
+   nk74gkfSPPEsN9knWBTSIDkcE3XK1kgt5OauTLpw0fTaRW4BHoVyUav3Ftbci9AseAhX/0jeFr+a
+   8N18Z2WNRK7eXcWD327Ao2bamjgn7TWf107r3w==
+Received: by mail4.helpscout.net id h34cbe3bd0o2 for <merolhack@gmail.com>; Wed, 9 Dec 2026 09:00:10 +0000 (envelope-from <l195xvpwn8.9vymej55qe+v1@bounce.helpscout.net>)
+From: WordPress.org Plugin Directory <plugins@wordpress.org>
+To: Lenin Meza Zarco <merolhack@gmail.com>
+Subject: [WordPress Plugin Directory] Review in Progress: PressVitals Pay with CoDi
+X-Hs-Format: 2
+X-Msg-Context: HS-1-168033-3539419395-10820889182
+CFBL-Address: fbl@helpscout.net; report=arf
+CFBL-Feedback-ID: HS-1-168033-3539419395-10820889182
+X-Hs-Cid: 83653
+X-Hs-Uid: 3Zg7QbE5zYBjqmMRV6ev
+X-Report-Abuse: Please forward a copy of this message, including all headers, to abuse@helpscout.net
+X-Hs-State: 3
+Message-Id: <reply-83653-3539419395-10820889182-1796806810-323129092@helpscout.net>
+X-Msg-Timestamp: 2026-12-09T09:00:10+00:00
+Date: Wed, 09 Dec 2026 09:00:10 +0000
+Content-Type: multipart/alternative;
+ boundary="=_aaf19a74404ae429512e9140b7977dbe"
+MIME-Version: 1.0
+
+--=_aaf19a74404ae429512e9140b7977dbe
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+-- Please reply above this line --=0A=0A=0A            =F0=9F=93=A6 This=
+ is a review of the file pressvitals-pay-with-codi-1.0.0.zip=0Asubmitted=
+ 5 hours ago. Test it on Playground.=F0=9F=91=8B merolhack - Let=E2=80=
+=99s=0Aimprove your plugin!=0A=0AThank you for submitting your plugin, =
+ "PressVitals Pay with CoDi".=0A=0AOur volunteer reviewers, tools, and/o=
+r AI aids identified issues in=0Ayour plugin that require your attention=
+.=0A=0AWe=E2=80=99ve pended your submission to give you a chance to revi=
+ew and fix=0Athese common issues.=0A=0A=F0=9F=A4=96  Please note that th=
+is message was generated using a combination=0Aof humans, algorithms, an=
+d AI in varying proportions. It may not have=0Abeen reviewed by a human.=
+ All AI outputs are marked with the =E2=9C=A8=0Aemoji. Pay attention to=
+ it, it's quite accurate.=0A=0AWho are we?=0A=0AThe WordPress.org Plugin=
+s Directory is a service that the WordPress=0Acommunity offers to the wo=
+rld: free hosting, distribution and updates=0Afor more than 65,000 plugi=
+ns, available to every WordPress site at no=0Acost. This is made possibl=
+e by the WordPress Foundation, the donated=0Ainfrastructure that support=
+s WordPress.org, and the volunteers who=0Akeep it running.=0A=0ABeing li=
+sted in the directory is not a commercial service and should=0Anot be ta=
+ken for granted; it is an invitation to be part of this=0Acommunity, and=
+ it comes with the shared responsibility of keeping the=0Adirectory safe=
+ and reliable for the millions of users who trust it.=0A=0AWe, the Plugi=
+ns Team, are a group of volunteers who help you identify=0Acommon issues=
+ so that you can make your plugin more secure,=0Acompatible, reliable an=
+d compliant with the guidelines. For=0Aconsistency and better communicat=
+ion, your review is assigned to a=0Asingle volunteer who will assist you=
+ throughout the entire process.=0A=0AThe review process=0A=0A        1.=
+ Read this email carefully from start to finish. Review=0Aevery issue, i=
+ncluding the linked documentation and the provided=0Aexamples. Then sear=
+ch your codebase for other occurrences of the same=0Aissues, even if the=
+y are not explicitly mentioned in this review. Take=0Athe time to unders=
+tand each issue so you can apply what you learn to=0Ayour plugin going f=
+orward.=0A=0A        2. Address all identified issues, test your plugin=
+ thoroughly=0Aand upload a corrected version. If you have doubts about a=
+ specific=0Aissue, fix everything else and ask your questions alongside=
+ the=0Aupdate.Note: The Plugins Team volunteers are not your developers=
+ or QA=0Ateam. They are here to help you identify and understand issues=
+ so that=0Ayou can improve and maintain your plugin in the future. Findi=
+ng and=0Afixing these issues remains your responsibility.=0A=0A        3=
+. Reply to this email thread (do not create a new email or=0Areply to th=
+e submission confirmation). Your plugin will then be added=0Ato your rev=
+iewer's queue, and they will send you any remaining issues=0Athat are id=
+entified.=0A=0A        4. Once no further issues remain, your plugin wil=
+l be approved=0A=F0=9F=8E=89Fewer review cycles mean quicker approval, w=
+hile multiple rounds=0Acan extend the process to weeks or months.=0A=0AB=
+efore you reply=0A=0A            Throughout the entire process, and befo=
+re you reply,=0Aplease ensure that:=0A=0A                You have addres=
+sed all reported issues and thoroughly=0Atested your plugin. Make sure y=
+our updated version does not introduce=0Anew issues, such as fatal error=
+s during activation.=0A                You are replying to this email th=
+read.=0A                Your reply is brief and to the point. Include on=
+ly=0Ainformation that is relevant for the next review; there is no need=
+ to=0Adescribe every change you made, and please avoid unnecessary verbo=
+sity=0Aor AI-generated filler.=0A                If you wish to alter yo=
+ur permalink (aka the plugin=0Aslug)  "pressvitals-pay-with-codi", you h=
+ave explicitly stated your=0Adesired permalink in your reply. Changing t=
+he display name alone is=0Anot sufficient, and permalinks cannot be alte=
+red after approval.=0A                You are making meaningful progress=
+ between review=0Arounds. Updates that resolve only a small portion of t=
+he reported=0Aissues delay the review process, and the plugin may be rej=
+ected out of=0Arespect for the volunteers' time and other plugin authors=
+ waiting in=0Athe queue. Plugins rejected under these circumstances will=
+ not be=0Areviewed again.=0A                You treat the review as a le=
+arning opportunity and=0Aimprove your knowledge of development practices=
+ and the directory=0Aguidelines accordingly.=0A=0A            Each volun=
+teer may review hundreds of plugins every week.=0AFollowing these indica=
+tions and submitting a well-tested update makes=0Athe review process smo=
+other for everyone.=0A=0AResponse times=0A=0AReviews are handled by volu=
+nteers alongside their own personal and job=0Acommitments, so response t=
+imes depend entirely on their availability.=0AYou may receive a reply wi=
+thin a few days, after a week or two, or=0Aoccasionally after a longer p=
+eriod. We appreciate your patience and=0Aunderstanding.=0A=0APlease avoi=
+d requesting status updates unless you have been waiting an=0Aunusually=
+ long time (a month or more). Status requests do not=0Aaccelerate the re=
+view; they slow it down by taking time away from the=0Avolunteers workin=
+g through the queue. If you have replied to this=0Aemail thread, you are=
+ in the queue. If you believe a reply went=0Amissing, check your spam fo=
+lder and other inboxes first; if you have=0Alost this email, write to us=
+ from the same address we sent it to and=0Arequest that it be resent.=0A=
+=0AGuidelines=0A=0AIn addition to code quality, security and functionali=
+ty, all plugins=0Amust adhere to the guidelines you accepted when submit=
+ting this=0Aplugin. Please keep them in mind when making changes:=0Ahttp=
+s://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidel=
+ines/.=0A=0APlease note that failure to follow the Plugins Directory gui=
+delines is=0Ataken seriously and may result in the loss of your WordPres=
+s.org=0Aplugin hosting privileges.=0A=0AHave you checked for common tech=
+nical issues?=0A=0APlease ensure that your plugin adheres to the guideli=
+nes and best=0Apractices, including the following:=0A=0A=F0=9F=94=B4 Use=
+ Prefixes for declarations, globals and stored data=0A=0A=E2=84=B9=EF=B8=
+=8F Why it matters: Prefixing avoid naming collisions with other=0Atheme=
+s, plugins, or WordPress core functions.=0A=0AA prefix is a string place=
+d in front of a name to avoid collisions. It=0Amust be at least 4 charac=
+ters long, feel distinct and unique to the=0Aplugin (do not use common w=
+ords), and be separated by an underscore or=0Adash.=0A=0APlease check th=
+e official WordPress docs on avoiding name collisions.=0A=0A=F0=9F=94=8D=
+ Identify not prefixed names: Look for any name that is used in a=0Aplac=
+e where it can create a collision.=0A=0A        Type of element=0A     =
+   Affected elements=0A=0A        Declarations=0A        Functions, clas=
+ses, etc (if not under a namespace)=0A=0A        Globals=0A        Globa=
+l variables, namespaces, define().=0A=0A        Data storage=0A        u=
+pdate_option(), set_transient(), update_post_meta(), etc.=0A=0A        W=
+ordPress declarations=0A        add_shortcode(), register_post_type(), a=
+dd_menu_page(),=0Awp_register_script(), wp_localize_script(), add_action=
+( 'wp_ajax_...'=0A), etc.=0A=0AIf the defined name for that is not prefi=
+xed, that=E2=80=99s a potential=0Aissue! =F0=9F=95=B5=EF=B8=8F=0A=0A=F0=
+=9F=9B=A0 Fix it: Always prefix those names, for example if your plugin=
+ is=0Acalled "PressVitals Pay with CoDi" then you could use names like=
+=0Athese:=0A=0A    function prespawi_save_post(){ ... }=0A    class PRES=
+PAWI_Admin { ... }=0A    update_option( 'prespawi_options', $options );=
+=0A    register_setting( 'prespawi_settings', 'prespawi_user_id', ... );=
+=0A    define( 'PRESPAWI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );=0A=
+    global $prespawi_options;=0A    add_action('wp_ajax_prespawi_save_da=
+ta', ... );=0A    namespace merolhackpressvitalspaywithcodi;=0AOther det=
+ails=0A=0AWe've detected some other details that you may want to check.=
+=F0=9F=94=B4=EF=B8=8F=0ACheck permission_callback in REST API Route=0AWh=
+en using register_rest_route() or wp_register_ability() to define=0Acust=
+om REST API endpoints, it is crucial to include a proper=0Apermission_ca=
+llback.=0A=0A=F0=9F=94=92 This callback function ensures that only autho=
+rized users can=0Aaccess or modify data through your endpoint.=0A=0ACode=
+ example, checking that the user can change options:=0A=0Aregister_rest_=
+route( 'pressvitals-pay-with-codi/v1', '/my-endpoint',=0Aarray(=0A    'm=
+ethods' =3D> 'GET',=0A    'callback' =3D> 'pressvitals-pay-with-codi_cal=
+lback_function',=0A    'permission_callback' =3D> function() {=0A      =
+  return current_user_can( 'manage_options' );=0A    }=0A) );=0A=0APleas=
+e check the register_rest_route() documentation and the=0Acurrent_user_c=
+an() documentation.=0A=0A=E2=9C=85 When a permission_callback is NOT Req=
+uired:=0A=0AThere are valid use cases for public endpoints, such as publ=
+icly=0Aavailable data (e.g., posts, public metadata) or endpoints design=
+ed=0Afor unauthenticated access (e.g., fetching public stats or=0Ainform=
+ation).=0A=0AIn these cases, you should use __return_true as the=0Apermi=
+ssion_callback to indicate that the endpoint is intentionally=0Apublic.=
+=0A=0A=F0=9F=94=92 When a permission_callback IS Required:=0A=0AFor endp=
+oints that involve sensitive data or actions (e.g., getting=0Anot public=
+ data, creating, updating, or deleting content).=0A=0AIn these cases, yo=
+u should always implement proper permission checks.=0A=0APossible cases=
+ found on this plugin's code:=0A=0Aincludes/class-pvc-rest-api.php:35 re=
+gister_rest_route(self::NS,=0A'/status/(?P<id>[a-zA-Z0-9_-]+)', array('m=
+ethods' =3D>=0A'GET', 'callback' =3D> array(__CLASS__, 'status'),=0A'per=
+mission_callback' =3D> array(__CLASS__, 'check_nonce')));# =E2=86=B3=0AD=
+etected: check_nonce# =E2=9C=A8 The REST nonce is available to guests an=
+d=0Adoes not authorize access to a particular charge. Anyone with a char=
+ge=0AID can retrieve its status and other returned charge data.=F0=9F=94=
+=B4=EF=B8=8F=0AOther possible issues=0AThe AI detected certain cases not=
+ classified to specific sections of=0Athis report that can be related to=
+ security, compatibility, guidelines=0Aor other potential issues.=0A=0AW=
+e know that the AI can be picky at times, so please review these=0Acases=
+ carefully.=0A=0AIf there are issues, please resolve them. That way, we=
+ won't need to=0Aexpend AI tokens checking the same thing again :)=0A=0A=
+From your plugin:=0A=0Aincludes/class-pvc-rest-api.php:108 set_transient=
+($key, 1,=0ADAY_IN_SECONDS);# =E2=9C=A8 A signed webhook with a non-PAID=
+ status is=0Amarked done and triggers the completion hook, which can mar=
+k a=0AWooCommerce order paid without payment confirmation.=0A=0A=F0=9F=
+=91=89 Your next steps=0A=0AThis is your checklist:=0AHave you checked f=
+or common technical issues?Other details=0A=0AIf there is something that=
+ needs to be fixed, please:=0A=0A    Take your time and fix it. Make sur=
+e that everything was addressed=0Aand the plugin works.=0A    Update you=
+r plugin files at the "Add your plugin" page, while=0Abeing logged in wi=
+th your account  "merolhack".=0A    Reply to this email.=0A        Pleas=
+e keep your reply short, direct and clear. Avoid overly=0Averbose and lo=
+ng AI responses. Do not list the changes made, we don't=0Aneed that, we=
+ will review the entire plugin again, we won't compare=0Athe changes. Ho=
+wever, please share any important context or=0Aclarifications that may h=
+elp us during the review.=0A=0AIf after checking the list and do the cha=
+nges you feel that everything=0Ais right or need further clarification,=
+ please reply to this email and=0Aa volunteer will help you.=0A=0AIf you=
+ believe there is a requirement you cannot accomplish and choose=0Anot t=
+o make changes, your plugin submission will be rejected after=0Athree mo=
+nths.=0AThanks!=0A=0ABy taking these steps, you're helping the Plugin Re=
+view Team work more=0Aefficiently =E2=80=94 meaning your plugin (along w=
+ith the thousands of=0Aothers in the queue) can be reviewed faster. =F0=
+=9F=9A=80 We really appreciate=0Ayour contribution!=0ADisclaimers=0A=0AI=
+f, at any time during the review process, you wish to change your=0Aperm=
+alink (aka the plugin slug) "pressvitals-pay-with-codi", you must=0Aexpl=
+icitly and clearly tell us what you would like it to be. Just=0Achanging=
+ it in your code and in the display name is not sufficient.=0ARemember,=
+ permalinks cannot be altered after approval.=0A=0AThis email was partia=
+lly auto-generated, so please be aware that some=0Ainformation might not=
+ be entirely accurate. No personal data was=0Ashared with the AI during=
+ this process. If you notice any obvious=0Aerrors or something seems off=
+, feel free to reply =E2=80=94 we=E2=80=99ll be happy=0Ato take a closer=
+ look and readjust this automation.=0A=0AReview ID: AUTOPREREVIEW pressv=
+itals-pay-with-codi/merolhack/9Dec26/T1=0A9Dec26/4.4 (P0TDX425042HGN)=0A=
+--=0AWordPress Plugins Team |=C2=A0plugins@wordpress.org=0Ahttps://make.=
+wordpress.org/plugins/ =0Ahttps://developer.wordpress.org/plugins/wordpr=
+ess-org/detailed-plugin-guidelines/=0Ahttps://wordpress.org/plugins/plug=
+in-check/=0A                    =0A=0A
+
+--=_aaf19a74404ae429512e9140b7977dbe
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en">=0A<head>=0A    <meta content=3D"text/html; charset=3D=
+utf-8" http-equiv=3D"Content-Type">=0A</head>=0A<body>=0A<div id=3D"hsRe=
+plyAbove" class=3D"hsReplyAbove">=0A    <div class=3D"kickstarter-compat=
+ible" style=3D"font-family:sans-serif;">=0A        =0A                 =
+       <div>=0A    =0A    =0A=0A=F0=9F=93=A6 This is a review of the fil=
+e <strong>pressvitals-pay-with-codi-1.0.0.zip</strong> submitted <strong=
+>5 hours ago</strong>. Test it on <a href=3D"https://playground.wordpres=
+s.net/?blueprint-url=3Dhttps%3A%2F%2Fwordpress.org%2Fplugins%2Fwp-json%2=
+Fplugins%2Fv1%2Fplugin%2Fpressvitals-pay-with-codi%2Fblueprint.json%3Fzi=
+p_hash%3D8482e7ee4e7ff5c8af5ddeabe3d828e7%26type%3Dpcp">Playground</a>.<=
+br><br><h2>=F0=9F=91=8B merolhack - Let=E2=80=99s improve your plugin!</=
+h2>=0A<br>=0AThank you for submitting your plugin,  "PressVitals Pay wit=
+h CoDi".=0A<br><br>=0AOur volunteer reviewers, tools, and/or AI aids ide=
+ntified <strong>issues in your plugin that require your attention</stron=
+g>.=0A<br><br>=0AWe=E2=80=99ve <strong>pended</strong> your submission t=
+o give you a chance to review and fix these common issues.=0A<br><br>=0A=
+=F0=9F=A4=96 <i> Please note that this message was generated using a com=
+bination of humans, algorithms, and AI in varying proportions. It may no=
+t have been reviewed by a human. All AI outputs are marked with the =E2=
+=9C=A8 emoji. Pay attention to it, it's quite accurate.</i>=0A<br><br>=
+=0A<h3>Who are we?</h3>=0A<br>=0AThe WordPress.org Plugins Directory is=
+ a service that the WordPress community offers to the world: <strong>fre=
+e hosting, distribution and updates for more than 65,000 plugins</strong=
+>, available to every WordPress site at no cost. This is made possible b=
+y the WordPress Foundation, the donated infrastructure that supports Wor=
+dPress.org, and the volunteers who keep it running.=0A<br><br>=0ABeing l=
+isted in the directory is not a commercial service and should not be tak=
+en for granted; it is <strong>an invitation to be part of this community=
+</strong>, and it comes with the shared responsibility of keeping the di=
+rectory safe and reliable for the millions of users who trust it.=0A<br>=
+<br>=0AWe, the Plugins Team, are a group of volunteers who <strong>help=
+ you identify common issues</strong> so that <strong>you can make your p=
+lugin more secure, compatible, reliable and compliant</strong> with the=
+ guidelines. For consistency and better communication, your review is as=
+signed to a single volunteer who will assist you throughout the entire p=
+rocess.=0A<br><br>=0A<h3>The review process</h3>=0A<br>=0A<table border=
+=3D"0" style=3D"border:none!important;">=0A    <tbody>=0A    <tr>=0A   =
+     <td style=3D"min-width: 60px; max-width: 150px; padding:20px;"><img=
+ style=3D"width: auto; max-width: 110px;" alt=3D"An email envelope." src=
+=3D"https://make.wordpress.org/plugins/files/2025/07/manual-review-2.png=
+"></td>=0A        <td><strong>1. Read this email carefully from start to=
+ finish.</strong> Review every issue, including the linked documentation=
+ and the provided examples. Then search your codebase for other occurren=
+ces of the same issues, even if they are not explicitly mentioned in thi=
+s review. Take the time to understand each issue so you can apply what y=
+ou learn to your plugin going forward.</td>=0A    </tr>=0A    <tr>=0A  =
+      <td style=3D"min-width: 60px; max-width: 150px; padding:20px;"><im=
+g style=3D"width: auto; max-width: 110px;" alt=3D"A plugin author fixing=
+ the issues." src=3D"https://make.wordpress.org/plugins/files/2025/07/ma=
+nual-review-3.png"></td>=0A        <td><strong>2. Address all identified=
+ issues, test your plugin thoroughly and upload a corrected version.</st=
+rong> If you have doubts about a specific issue, fix everything else and=
+ ask your questions alongside the update.<br><br><i>Note: The Plugins Te=
+am volunteers are not your developers or QA team. They are here to help=
+ you identify and understand issues so that you can improve and maintain=
+ your plugin in the future. Finding and fixing these issues remains your=
+ responsibility.</i></td>=0A    </tr>=0A    <tr>=0A        <td style=3D"=
+min-width: 60px; max-width: 150px; padding:20px;"><img style=3D"width: a=
+uto; max-width: 110px;" alt=3D"A volunteer reviewing the plugin." src=3D=
+"https://make.wordpress.org/plugins/files/2025/07/manual-review-1.png"><=
+/td>=0A        <td><strong>3. Reply to this email thread</strong> (do no=
+t create a new email or reply to the submission confirmation). Your plug=
+in will then be added to your reviewer's queue, and they will send you a=
+ny remaining issues that are identified.</td>=0A    </tr>=0A    <tr>=0A=
+        <td style=3D"min-width: 60px; max-width: 150px; padding:20px;"><=
+img style=3D"width: auto; max-width: 110px;" alt=3D"A new review of the=
+ plugin." src=3D"https://make.wordpress.org/plugins/files/2025/07/manual=
+-review-4.png"></td>=0A        <td><strong>4. Once no further issues rem=
+ain, your plugin will be approved</strong> =F0=9F=8E=89<br><br>Fewer rev=
+iew cycles mean quicker approval, while multiple rounds can extend the p=
+rocess to weeks or months.</td>=0A    </tr>=0A    </tbody>=0A</table>=0A=
+<br>=0A<h3>Before you reply</h3>=0A<br>=0A<table border=3D"0" style=3D"b=
+order:none!important;">=0A    <tbody>=0A    <tr>=0A        <td style=3D"=
+min-width: 60px; max-width: 150px; padding:20px;"><img style=3D"width: a=
+uto; max-width: 110px;" alt=3D"A warning." src=3D"https://make.wordpress=
+.org/plugins/files/2025/07/manual-review-warning-1.png"></td>=0A       =
+ <td>=0A            Throughout the entire process, and before you reply,=
+ please ensure that:=0A            <ul>=0A                <li>You have <=
+strong>addressed all reported issues and thoroughly tested your plugin</=
+strong>. Make sure your updated version does not introduce new issues, s=
+uch as fatal errors during activation.</li>=0A                <li>You ar=
+e replying to <strong>this email thread</strong>.</li>=0A              =
+  <li>Your reply is <strong>brief and to the point</strong>. Include onl=
+y information that is relevant for the next review; there is no need to=
+ describe every change you made, and please avoid unnecessary verbosity=
+ or AI-generated filler.</li>=0A                <li>If you wish to alter=
+ your permalink (aka the plugin slug)  "pressvitals-pay-with-codi", you=
+ have <strong>explicitly stated your desired permalink</strong> in your=
+ reply. Changing the display name alone is not sufficient, and <u>permal=
+inks cannot be altered after approval</u>.</li>=0A                <li>Yo=
+u are making <strong>meaningful progress between review rounds</strong>.=
+ Updates that resolve only a small portion of the reported issues delay=
+ the review process, and the plugin may be rejected out of respect for t=
+he volunteers' time and other plugin authors waiting in the queue. Plugi=
+ns rejected under these circumstances will not be reviewed again.</li>=
+=0A                <li>You treat the review as a learning opportunity an=
+d improve your <strong>knowledge of development practices and the direct=
+ory guidelines</strong> accordingly.</li>=0A            </ul>=0A       =
+     Each volunteer may review hundreds of plugins every week. Following=
+ these indications and submitting a well-tested update makes the review=
+ process smoother for everyone.=0A        </td>=0A    </tr>=0A    </tbod=
+y>=0A</table>=0A<br>=0A<h3>Response times</h3>=0A<br>=0AReviews are hand=
+led by volunteers alongside their own personal and job commitments, so <=
+u>response times depend entirely on their availability</u>. You may rece=
+ive a reply within a few days, after a week or two, or occasionally afte=
+r a longer period. We appreciate your patience and understanding.=0A<br>=
+<br>=0APlease avoid requesting status updates unless you have been waiti=
+ng an unusually long time (a month or more). Status requests do not acce=
+lerate the review; they slow it down by taking time away from the volunt=
+eers working through the queue. If you have replied to <u>this email thr=
+ead</u>, you are in the queue. If you believe a reply went missing, chec=
+k your spam folder and other inboxes first; if you have lost this email,=
+ write to us from the same address we sent it to and request that it be=
+ resent.=0A<br><br>=0A<h3>Guidelines</h3>=0A<br>=0AIn addition to code q=
+uality, security and functionality, all plugins must adhere to the guide=
+lines you accepted when submitting this plugin. Please keep them in mind=
+ when making changes: <a href=3D"https://developer.wordpress.org/plugins=
+/wordpress-org/detailed-plugin-guidelines/">https://developer.wordpress.=
+org/plugins/wordpress-org/detailed-plugin-guidelines/</a>.=0A<br><br>=0A=
+Please note that failure to follow the Plugins Directory guidelines is t=
+aken seriously and may result in the loss of your WordPress.org plugin h=
+osting privileges.=0A<br>=0A=0A<br><br><h2>Have you checked for common t=
+echnical issues?</h2>=0A<br>=0APlease ensure that your plugin adheres to=
+ the guidelines and best practices, including the following:=0A<br><br>=
+=0A<h3>=F0=9F=94=B4 Use Prefixes for declarations, globals and stored da=
+ta</h3>=0A<br>=0A<strong>=E2=84=B9=EF=B8=8F Why it matters</strong>: Pre=
+fixing avoid naming collisions with other themes, plugins, or WordPress=
+ core functions.=0A<br>=0AA prefix is a string placed in front of a name=
+ to avoid collisions. <strong>It must be at least 4 characters long, fee=
+l distinct and unique to the plugin (do not use common words)</strong>,=
+ and be separated by an underscore or dash.=0A<br>=0A<i>Please <a href=
+=3D"https://developer.wordpress.org/plugins/plugin-basics/best-practices=
+/#avoid-naming-collisions">check the official WordPress docs on avoiding=
+ name collisions</a>.</i>=0A<br><br>=0A<strong>=F0=9F=94=8D Identify not=
+ prefixed names</strong>: Look for any name that is used in a place wher=
+e it can create a collision.=0A<br>=0A<table>=0A    <thead>=0A    <tr>=
+=0A        <th>Type of element</th>=0A        <th>Affected elements</th>=
+=0A    </tr>=0A    </thead>=0A    <tbody>=0A    <tr>=0A        <td>Decla=
+rations</td>=0A        <td>Functions, classes, etc (if not under a names=
+pace)</td>=0A    </tr>=0A    <tr>=0A        <td>Globals</td>=0A        <=
+td>Global variables, namespaces, <code>define()</code>.</td>=0A    </tr>=
+=0A    <tr>=0A        <td>Data storage</td>=0A        <td><code>update_o=
+ption()</code>, <code>set_transient()</code>, <code>update_post_meta()</=
+code>, etc.</td>=0A    </tr>=0A    <tr>=0A        <td>WordPress declarat=
+ions</td>=0A        <td><code>add_shortcode()</code>, <code>register_pos=
+t_type()</code>, <code>add_menu_page()</code>, <code>wp_register_script(=
+)</code>, <code>wp_localize_script()</code>, <code>add_action( 'wp_ajax_=
+...' )</code>, etc.</td>=0A    </tr>=0A    </tbody>=0A</table>=0A<br>=0A=
+If the defined name for that is not prefixed, that=E2=80=99s a potential=
+ issue! =F0=9F=95=B5=EF=B8=8F=0A<br><br>=0A<strong>=F0=9F=9B=A0 Fix it</=
+strong>: Always prefix those names, for example if your plugin is called=
+ "PressVitals Pay with CoDi" then you could use names like these:=0A<br>=
+=0A<ul>=0A    <li>function prespawi_save_post(){ ... }</li>=0A    <li>cl=
+ass PRESPAWI_Admin { ... }</li>=0A    <li>update_option( 'prespawi_optio=
+ns', $options );</li>=0A    <li>register_setting( 'prespawi_settings', '=
+prespawi_user_id', ... );</li>=0A    <li>define( 'PRESPAWI_PLUGIN_DIR',=
+ plugin_dir_path( __FILE__ ) );</li>=0A    <li>global $prespawi_options;=
+</li>=0A    <li>add_action('wp_ajax_prespawi_save_data', ... );</li>=0A=
+    <li>namespace merolhack\pressvitalspaywithcodi;</li>=0A</ul><br><br>=
+<h2>Other details</h2>=0A<br>=0AWe've detected some other details that y=
+ou may want to check.<br><br><h3>=F0=9F=94=B4=EF=B8=8F Check <code>permi=
+ssion_callback</code> in REST API Route</h3><br>=0AWhen using <code>regi=
+ster_rest_route()</code> or <code>wp_register_ability()</code> to define=
+ custom REST API endpoints, it is crucial to include a proper <code>perm=
+ission_callback</code>.=0A<br><br>=0A=F0=9F=94=92 This callback function=
+ ensures that only authorized users can access or modify data through yo=
+ur endpoint.=0A<br><br>=0ACode example, checking that the user can chang=
+e options:=0A<br>=0A<pre><code>register_rest_route( 'pressvitals-pay-wit=
+h-codi/v1', '/my-endpoint', array(=0A    'methods' =3D&gt; 'GET',=0A   =
+ 'callback' =3D&gt; 'pressvitals-pay-with-codi_callback_function',=0A  =
+  'permission_callback' =3D&gt; function() {=0A        return current_us=
+er_can( 'manage_options' );=0A    }=0A) );</code></pre>=0A<br>=0APlease=
+ check the <a href=3D"https://developer.wordpress.org/reference/function=
+s/register_rest_route/">register_rest_route() documentation</a> and the=
+ <a href=3D"https://developer.wordpress.org/reference/functions/current_=
+user_can/">current_user_can() documentation</a>.=0A<br><br>=0A=E2=9C=85=
+ <strong>When a <code>permission_callback</code> is NOT Required</strong=
+>:=0A<br><br>=0AThere are valid use cases for public endpoints, such as=
+ publicly available data (e.g., posts, public metadata) or endpoints des=
+igned for unauthenticated access (e.g., fetching public stats or informa=
+tion).=0A<br><br>=0AIn these cases, you should use <code>__return_true</=
+code> as the <code>permission_callback</code> to indicate that the endpo=
+int is intentionally public.=0A<br><br>=0A=F0=9F=94=92 <strong>When a <c=
+ode>permission_callback</code> IS Required</strong>:=0A<br><br>=0AFor en=
+dpoints that involve sensitive data or actions (e.g., getting not public=
+ data, creating, updating, or deleting content).=0A<br><br>=0AIn these c=
+ases, you should always implement proper permission checks.=0A<br><br>=
+=0APossible cases found on this plugin's code:=0A<br>=0A<pre><code>inclu=
+des/class-pvc-rest-api.php:35 register_rest_route(self::NS, '/status/(?P=
+&lt;id&gt;[a-zA-Z0-9_-]+)', array('methods' =3D&gt; 'GET', 'callback'=
+ =3D&gt; array(__CLASS__, 'status'), 'permission_callback' =3D&gt; array=
+(__CLASS__, 'check_nonce')));<br># =E2=86=B3 Detected: check_nonce<br>#=
+ =E2=9C=A8 The REST nonce is available to guests and does not authorize=
+ access to a particular charge. Anyone with a charge ID can retrieve its=
+ status and other returned charge data.</code></pre><br><br><br><h3>=F0=
+=9F=94=B4=EF=B8=8F Other possible issues</h3><br>=0AThe AI detected cert=
+ain cases not classified to specific sections of this report that can be=
+ related to security, compatibility, guidelines or other potential issue=
+s.=0A<br><br>=0AWe know that the AI can be picky at times, so please rev=
+iew these cases carefully.=0A<br><br>=0AIf there are issues, please reso=
+lve them. That way, we won't need to expend AI tokens checking the same=
+ thing again :)=0A<br><br>=0AFrom your plugin:=0A<br>=0A<pre><code>inclu=
+des/class-pvc-rest-api.php:108 set_transient($key, 1, DAY_IN_SECONDS);<b=
+r># =E2=9C=A8 A signed webhook with a non-PAID status is marked done and=
+ triggers the completion hook, which can mark a WooCommerce order paid w=
+ithout payment confirmation.</code></pre><br><br>=0A<br><br>=0A<h2>=F0=
+=9F=91=89 Your next steps</h2>=0A<br>=0AThis is <strong>your checklist</=
+strong>:=0A<ol><li>Have you checked for common technical issues?</li><li=
+>Other details</li></ol>=0A<br>=0AIf there is something that needs to be=
+ fixed, please:=0A<ol>=0A    <li>Take your time and <strong>fix</strong>=
+ it. Make sure that everything was addressed and the plugin works.</li>=
+=0A    <li><strong>Update</strong> your plugin files at the "<a href=3D"=
+https://wordpress.org/plugins/developers/add/">Add your plugin</a>" page=
+, while being logged in with your account  "merolhack".</li>=0A    <li><=
+strong>Reply</strong> to <u>this</u> email.=0A        <br><i>Please <str=
+ong>keep your reply short, direct and clear</strong>. Avoid overly verbo=
+se and long AI responses. Do not list the changes made, we don't need th=
+at, we will review the entire plugin again, we won't compare the changes=
+. However, please share any important context or clarifications that may=
+ help us during the review.</i>=0A    </li>=0A</ol>=0A<br>=0AIf after ch=
+ecking the list and do the changes you feel that everything is right or=
+ need further clarification, please reply to this email and a volunteer=
+ will help you.=0A<br><br>=0AIf you believe there is a requirement you c=
+annot accomplish and choose not to make changes, your plugin submission=
+ will be rejected after three months.=0A<br><br><h2>Thanks!</h2>=0A<br>=
+=0ABy taking these steps, you're helping the Plugin Review Team work mor=
+e efficiently =E2=80=94 meaning your plugin (along with the thousands of=
+ others in the queue) can be reviewed faster. =F0=9F=9A=80 We really app=
+reciate your contribution!=0A<br><br><h2>Disclaimers</h2>=0A<br>=0AIf, a=
+t any time during the review process, you wish to change your permalink=
+ (aka the plugin slug) "pressvitals-pay-with-codi", you <strong>must exp=
+licitly and clearly tell us what you would like it to be</strong>. Just=
+ changing it in your code and in the display name is not sufficient. Rem=
+ember, permalinks cannot be altered after approval.=0A<br>=0AThis email=
+ was partially auto-generated, so please be aware that some information=
+ might not be entirely accurate. No personal data was shared with the AI=
+ during this process. If you notice any obvious errors or something seem=
+s off, feel free to reply =E2=80=94 we=E2=80=99ll be happy to take a clo=
+ser look and readjust this automation.=0A<br><br>=0AReview ID: AUTOPRERE=
+VIEW pressvitals-pay-with-codi/merolhack/9Dec26/T1 9Dec26/4.4 (P0TDX4250=
+42HGN)</div><br>=0A        <br><div id=3D"helpscout-signature">--<br>Wor=
+dPress Plugins Team |=C2=A0plugins@wordpress.org<br>https://make.wordpre=
+ss.org/plugins/ <br>https://developer.wordpress.org/plugins/wordpress-or=
+g/detailed-plugin-guidelines/<br>https://wordpress.org/plugins/plugin-ch=
+eck/</div>=0A                            </div>=0A        <span height=
+=3D"0" style=3D"font-size: 0px; height:0px; line-height: 0px; color:#fff=
+fff;" id=3D"hsContentRef">{#HS:3539419395-1167967#}</span>=0A        <im=
+g src=3D"https://secure.helpscout.net/notification/convo/read/3539419395=
+/10820889182/" alt=3D""/>        <br>=0A</div>=0A=0A<div class=3D"gmail_=
+quote" style=3D"font-family:sans-serif;">=0A            =0A</div>=0A</bo=
+dy>=0A</html>=0A
+
+--=_aaf19a74404ae429512e9140b7977dbe--

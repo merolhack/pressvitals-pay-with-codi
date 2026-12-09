@@ -24,3 +24,20 @@ confidence: high
 ## Siguientes pasos tras aprobación
 1. Configurar secrets `SVN_USERNAME` y `SVN_PASSWORD` en GitHub.
 2. Publicar el tag `v1.0.0` para que `.github/workflows/deploy.yml` suba `trunk/`, `tags/1.0.0/` y `.wordpress-org/` (`assets/`) al SVN oficial.
+
+## Revisión WordPress.org y remediación v1.0.1 (2026-12-09)
+- **Review ID:** `AUTOPREREVIEW pressvitals-pay-with-codi/merolhack/9Dec26/T1 9Dec26/4.4` (`P0TDX425042HGN`).
+- **Hallazgos reportados:**
+  1. Prefijos globales cortos (`pvc_` < 4 caracteres).
+  2. `GET /status/(?P<id>[a-zA-Z0-9_-]+)` autorizado solo con `check_nonce` (disponible a invitados, permitiendo consultar cualquier `charge_id`).
+  3. Webhook con estado distinto de `PAID` marcando `set_transient` y disparando `pressvitals_codi_payment_completed`.
+- **Correcciones implementadas en `1.0.1`:**
+  - **Prefijos únicos (`pvcodi_` / `PVCODI_`):** migración completa de clases, constantes, opciones, transients, metas WooCommerce y handles JS/CSS; migración automática única en `PVCODI_Admin_Settings::maybe_migrate_options()` y fallback `PVC_SHARED_SECRET`.
+  - **Seguridad REST (`PVCODI_REST_API`):** `GET /status/{id}` exige `status_token` HMAC-SHA256 ligado a `charge_id + expires` (con 300 s de gracia) además del nonce REST o `manage_options`, devolviendo solo `{ charge_id, status }`; `POST /create` valida token HMAC con expiración, propiedad/estado/monto de orden WooCommerce e idempotencia (`pvcodi_idem_*`); `POST /webhook` usa `verify_webhook_signature` como `permission_callback` (sin `__return_true`).
+  - **Webhook estricto (`PAID`):** solo `PAID` ejecuta `complete()` y `payment_complete()`, validando coincidencia de `amount_mxn`, `currency` y `wp_order_id`. `PENDING`, `FAILED`, `EXPIRED`, `CANCELLED` y estados desconocidos se registran en log y no completan pagos ni revierten órdenes pagadas.
+- **Validación QA y subida:**
+  - `pytest` (`infra-aws/tests/` + `tests/bdd/test_bdd_pagos.py`): `18/18` passed.
+  - Plugin Check (PCP `2.2.0`): `0` errores.
+  - PHPCS (`WordPress-Core` vía contenedor efímero `composer:2` + `wp-coding-standards/wpcs 3.4.1`): `8/8` archivos, `0` errores, `0` warnings.
+  - Paquete `dist/pressvitals-pay-with-codi-1.0.1.zip` (`22,434` bytes, `19` entradas) subido en `wordpress.org/plugins/developers/add/` (`19-01-42_pressvitals-pay-with-codi-1.0.1.zip`) y respondido sobre el hilo HelpScout `Review in Progress`.
+  - Grafo `codebase-memory` (`home-merolhack-fl-pressvitals-pay-with-codi`) actualizado en modo `full` (`586` nodos, `1,109` aristas).

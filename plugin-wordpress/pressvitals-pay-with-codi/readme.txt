@@ -4,7 +4,7 @@ Tags: codi, payments, mexico, woocommerce, qr
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Commission-free CoDi payments for WordPress and WooCommerce, powered by a server
 = Key Features =
 
 * **Standalone Mode (No WooCommerce Required):** Render dynamic CoDi® QR codes anywhere using the `[pressvitals_codi_pay]` shortcode. Listen to the `pressvitals_codi_payment_completed` action hook to activate memberships, digital downloads, or custom workflows.
-* **Optional WooCommerce Gateway:** Automatically registers **Pagar con CoDi® (Pey)** (`WC_Gateway_PVC_CoDi`) when WooCommerce is active. Supports order status transitions (`on-hold` -> `processing` / `completed`) and records the CoDi® charge ID in order notes.
+* **Optional WooCommerce Gateway:** Automatically registers **Pagar con CoDi® (Pey)** (`PVCODI_WC_Gateway`) when WooCommerce is active. Supports order status transitions (`pending` -> `processing` / `completed`) and records the CoDi® charge ID in order notes.
 * **QR & Push Notifications:** Supports dynamic CoDi® QR codes (with countdown timer and automatic 3-second polling) as well as 10-digit mobile push requests (`/codi/pn`).
 * **Zero-Cost Serverless Backend:** Designed to connect to your own AWS API Gateway + AWS Lambda + Amazon DynamoDB stack (included in the public repository under [`infra-aws/`](https://github.com/merolhack/pressvitals-pay-with-codi/tree/main/infra-aws)), keeping API keys off the WordPress database.
 * **Cryptographic Security:** Requests between WordPress and AWS are signed with HMAC-SHA256 (`X-PressVitals-Timestamp` + `X-PressVitals-Signature`, 300-second replay window). Frontend shortcode amounts and concepts are tamper-protected with an HMAC token (`wp_salt('auth')`).
@@ -39,7 +39,7 @@ add_action( 'pressvitals_codi_payment_completed', function ( array $payload ) {
 1. Deploy the serverless backend from `infra-aws/` in the public repository (https://github.com/merolhack/pressvitals-pay-with-codi) using AWS CDK (`cdk deploy`), or use your existing PressVitals CoDi AWS API Gateway endpoint.
 2. Upload the `pressvitals-pay-with-codi` folder to `/wp-content/plugins/` or install the ZIP file via **Plugins → Add New**.
 3. Activate **PressVitals Pay with CoDi** in WordPress.
-4. Go to **Settings → PressVitals CoDi**, enter your **API Gateway URL** and **Shared Secret Key** (or define `PVC_SHARED_SECRET` in `wp-config.php`), choose **QR CoDi®** or **Push**, and click **Save Changes**.
+4. Go to **Settings → PressVitals CoDi**, enter your **API Gateway URL** and **Shared Secret Key** (or define `PVCODI_SHARED_SECRET` in `wp-config.php`), choose **QR CoDi®** or **Push**, and click **Save Changes**.
 5. Click **Probar conexión con AWS** to verify HMAC authentication against your AWS API Gateway.
 6. (Optional) If using WooCommerce, go to **WooCommerce → Settings → Payments** and enable **Pagar con CoDi® (Pey)**.
 
@@ -78,5 +78,10 @@ This plugin connects to two external services to process CoDi® payments:
 
 == Changelog ==
 
+= 1.0.1 =
+* Security: Added HMAC-signed expiring `status_token` verification on `/status/{id}` and order/amount/ownership checks on `/create` with idempotency.
+* Security: Restricted webhook completion strictly to verified `PAID` status with amount, currency, and order reference matching; mapped `PENDING`, `FAILED`, `EXPIRED`, `CANCELLED`, and unknown statuses without completing payment.
+* Hardening: Migrated all global classes, options, transients, meta keys, and asset handles to the unique `pvcodi_` / `PVCODI_` prefix with automatic one-time option migration.
+
 = 1.0.0 =
-* Initial release: standalone `[pressvitals_codi_pay]` shortcode, `pressvitals_codi_payment_completed` hook, optional `WC_Gateway_PVC_CoDi` WooCommerce gateway, HMAC-signed AWS client, and WordPress.org i18n/PCP compliance.
+* Initial release: standalone `[pressvitals_codi_pay]` shortcode, `pressvitals_codi_payment_completed` hook, optional `PVCODI_WC_Gateway` WooCommerce gateway, HMAC-signed AWS client, and WordPress.org i18n/PCP compliance.

@@ -4,8 +4,8 @@
 
 	function api(path, opts) {
 		opts = opts || {};
-		opts.headers = Object.assign({ 'X-WP-Nonce': PVC.nonce, 'Content-Type': 'application/json' }, opts.headers || {});
-		return fetch(PVC.restUrl + path, opts).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); });
+		opts.headers = Object.assign({ 'X-WP-Nonce': pvcodiConfig.nonce, 'Content-Type': 'application/json' }, opts.headers || {});
+		return fetch(pvcodiConfig.restUrl + path, opts).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); });
 	}
 
 	function msg(panel, text, cls) {
@@ -23,20 +23,20 @@
 	}
 
 	function show(box, charge) {
-		var panel = box.querySelector('.pvc-panel');
+		var panel = box.querySelector('.pvcodi-panel');
 		panel.textContent = '';
 		if (charge.qr_image) {
 			var img = document.createElement('img');
-			img.className = 'pvc-qr';
+			img.className = 'pvcodi-qr';
 			img.alt = 'QR CoDi';
 			img.src = 'data:image/png;base64,' + charge.qr_image;
 			panel.appendChild(img);
 		}
 		var info = document.createElement('p');
-		info.textContent = charge.mode === 'push' ? PVC.i18n.push : PVC.i18n.scan;
+		info.textContent = charge.mode === 'push' ? pvcodiConfig.i18n.push : pvcodiConfig.i18n.scan;
 		panel.appendChild(info);
 		var timer = document.createElement('p');
-		timer.className = 'pvc-timer';
+		timer.className = 'pvcodi-timer';
 		panel.appendChild(timer);
 		var expires = charge.expires_at ? Number(charge.expires_at) * 1000 : 0;
 		var tick = null;
@@ -45,7 +45,7 @@
 			var left = Math.max(0, Math.ceil((expires - Date.now()) / 1000));
 			if (left !== lastLeft) {
 				lastLeft = left;
-				timer.textContent = (PVC.i18n.remaining || 'Tiempo restante: ') + formatRemaining(left);
+				timer.textContent = (pvcodiConfig.i18n.remaining || 'Tiempo restante: ') + formatRemaining(left);
 			}
 			return left;
 		}
@@ -63,47 +63,62 @@
 			if (tick) { clearInterval(tick); }
 		}
 		poll = setInterval(function () {
-			api('/status/' + encodeURIComponent(charge.charge_id)).then(function (res) {
+			var headers = {};
+			if (charge.status_token) {
+				headers['X-PressVitals-Token'] = charge.status_token;
+			}
+			if (charge.expires_at) {
+				headers['X-PressVitals-Expires'] = String(charge.expires_at);
+			}
+			api('/status/' + encodeURIComponent(charge.charge_id), { headers: headers }).then(function (res) {
 				var st = res.data && res.data.status;
 				if (st === 'PAID') {
 					stopAll();
-					msg(panel, '✔ ' + PVC.i18n.paid, 'pvc-paid');
+					msg(panel, '✔ ' + pvcodiConfig.i18n.paid, 'pvcodi-paid');
 					if (box.dataset.redirect) { window.location.href = box.dataset.redirect; }
-				} else if (st === 'EXPIRED') {
+				} else if (st === 'EXPIRED' || st === 'FAILED' || st === 'CANCELLED') {
 					stopAll();
-					msg(panel, PVC.i18n.expired, 'pvc-error');
+					msg(panel, pvcodiConfig.i18n.expired, 'pvcodi-error');
 				}
 			});
 		}, POLL_MS);
 	}
 
 	function start(box, phone) {
-		var panel = box.querySelector('.pvc-panel');
-		var body = { amount: box.dataset.amount, concept: box.dataset.concept, reference: box.dataset.reference, token: box.dataset.token };
+		var panel = box.querySelector('.pvcodi-panel');
+		var body = {
+			amount: box.dataset.amount,
+			currency: box.dataset.currency || 'MXN',
+			concept: box.dataset.concept,
+			reference: box.dataset.reference,
+			expires: box.dataset.expires ? Number(box.dataset.expires) : 0,
+			token: box.dataset.token
+		};
 		if (phone) { body.phone = phone; }
 		api('/create', { method: 'POST', body: JSON.stringify(body) }).then(function (res) {
-			if (!res.ok || !res.data.charge_id) { msg(panel, PVC.i18n.error, 'pvc-error'); return; }
+			if (!res.ok || !res.data.charge_id) { msg(panel, pvcodiConfig.i18n.error, 'pvcodi-error'); return; }
 			show(box, res.data);
-		}).catch(function () { msg(panel, PVC.i18n.error, 'pvc-error'); });
+		}).catch(function () { msg(panel, pvcodiConfig.i18n.error, 'pvcodi-error'); });
 	}
 
-	document.querySelectorAll('.pvc-box').forEach(function (box) {
+	document.querySelectorAll('.pvcodi-box').forEach(function (box) {
 		if (box.dataset.chargeId) {
 			show(box, {
 				charge_id: box.dataset.chargeId,
+				status_token: box.dataset.statusToken || '',
 				mode: box.dataset.mode,
 				qr_image: box.dataset.qrImage,
 				expires_at: box.dataset.expiresAt ? Number(box.dataset.expiresAt) : 0
 			});
 			return;
 		}
-		var btn = box.querySelector('.pvc-btn');
+		var btn = box.querySelector('.pvcodi-btn');
 		if (!btn) { return; }
 		btn.addEventListener('click', function () {
 			btn.disabled = true;
 			var phone = '';
-			if (PVC.push) {
-				phone = window.prompt(PVC.i18n.phone) || '';
+			if (pvcodiConfig.push) {
+				phone = window.prompt(pvcodiConfig.i18n.phone) || '';
 			}
 			start(box, phone.replace(/\D/g, ''));
 		});

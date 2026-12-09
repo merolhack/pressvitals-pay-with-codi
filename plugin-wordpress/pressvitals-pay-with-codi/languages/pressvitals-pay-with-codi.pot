@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T02:47:53+00:00\n"
-"Project-Id-Version: PressVitals Pay with CoDi 1.0.0\n"
+"POT-Creation-Date: 2026-12-09T18:41:55+00:00\n"
+"Project-Id-Version: PressVitals Pay with CoDi 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pressvitals-pay-with-codi\n"
 "X-Domain: pressvitals-pay-with-codi\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -29,144 +29,176 @@ msgstr ""
 msgid "PressVitals"
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:40
+#: includes/class-pvcodi-admin-settings.php:84
+#: includes/class-pvcodi-rest-api.php:93
+#: includes/class-pvcodi-rest-api.php:114
+#: includes/class-pvcodi-rest-api.php:118
+#: includes/class-pvcodi-rest-api.php:124
+#: includes/class-pvcodi-rest-api.php:147
+#: includes/class-pvcodi-rest-api.php:155
+#: includes/class-pvcodi-rest-api.php:159
 msgid "No autorizado."
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:59
+#: includes/class-pvcodi-admin-settings.php:106
 msgid "Conexión con AWS correcta."
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:61
+#: includes/class-pvcodi-admin-settings.php:108
 msgid "Falló la conexión: revisa URL y secreto."
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:66
+#: includes/class-pvcodi-admin-settings.php:113
 msgid "URL de API Gateway"
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:68
+#: includes/class-pvcodi-admin-settings.php:115
 msgid "Secret Key compartida"
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:73
-msgid "Alternativa: <code>define( 'PVC_SHARED_SECRET', getenv( 'WP_SHARED_SECRET' ) );</code> en wp-config.php."
+#: includes/class-pvcodi-admin-settings.php:120
+msgid "Alternativa: <code>define( 'PVCODI_SHARED_SECRET', getenv( 'WP_SHARED_SECRET' ) );</code> en wp-config.php."
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:77
+#: includes/class-pvcodi-admin-settings.php:124
 msgid "Modo"
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:79
+#: includes/class-pvcodi-admin-settings.php:126
 msgid "QR CoDi®"
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:80
+#: includes/class-pvcodi-admin-settings.php:127
 msgid "Push al celular"
 msgstr ""
 
-#: includes/class-pvc-admin-settings.php:88
+#: includes/class-pvcodi-admin-settings.php:135
 msgid "Probar conexión con AWS"
 msgstr ""
 
-#: includes/class-pvc-aws-client.php:35
+#: includes/class-pvcodi-aws-client.php:52
 msgid "PressVitals CoDi no está configurado."
 msgstr ""
 
-#: includes/class-pvc-rest-api.php:67
+#: includes/class-pvcodi-rest-api.php:105
+msgid "Solicitud expirada."
+msgstr ""
+
+#: includes/class-pvcodi-rest-api.php:109
+#: includes/class-pvcodi-rest-api.php:129
 msgid "Solicitud inválida."
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:22
+#: includes/class-pvcodi-shortcode.php:30
 msgid "Pago"
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:24
-#: includes/class-wc-gateway-pvc-codi-blocks.php:62
-#: includes/class-wc-gateway-pvc-codi.php:22
-#: includes/class-wc-gateway-pvc-codi.php:42
+#: includes/class-pvcodi-shortcode.php:32
+#: includes/class-pvcodi-wc-gateway-blocks.php:62
+#: includes/class-pvcodi-wc-gateway.php:25
+#: includes/class-pvcodi-wc-gateway.php:49
 msgid "Pagar con CoDi®"
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:44
-#: includes/class-wc-gateway-pvc-codi.php:91
+#: includes/class-pvcodi-shortcode.php:55
+#: includes/class-pvcodi-wc-gateway.php:114
 msgid "Escanea el QR con la app de tu banco (CoDi®)."
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:45
-#: includes/class-wc-gateway-pvc-codi.php:92
+#: includes/class-pvcodi-shortcode.php:56
+#: includes/class-pvcodi-wc-gateway.php:115
 msgid "Revisa la notificación en tu celular."
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:46
-#: includes/class-wc-gateway-pvc-codi.php:93
+#: includes/class-pvcodi-shortcode.php:57
+#: includes/class-pvcodi-wc-gateway.php:116
 msgid "¡Pago recibido!"
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:47
-#: includes/class-wc-gateway-pvc-codi.php:94
+#: includes/class-pvcodi-shortcode.php:58
+#: includes/class-pvcodi-wc-gateway.php:117
 msgid "El cobro expiró. Intenta de nuevo."
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:48
-#: includes/class-wc-gateway-pvc-codi.php:95
+#: includes/class-pvcodi-shortcode.php:59
+#: includes/class-pvcodi-wc-gateway.php:118
 msgid "No se pudo crear el cobro."
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:49
+#: includes/class-pvcodi-shortcode.php:60
 msgid "Celular (10 dígitos)"
 msgstr ""
 
-#: includes/class-pvc-shortcode.php:50
-#: includes/class-wc-gateway-pvc-codi.php:97
+#: includes/class-pvcodi-shortcode.php:61
+#: includes/class-pvcodi-wc-gateway.php:120
 msgid "Tiempo restante: "
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi-blocks.php:65
-#: includes/class-wc-gateway-pvc-codi.php:23
+#: includes/class-pvcodi-wc-gateway-blocks.php:65
+#: includes/class-pvcodi-wc-gateway.php:26
 msgid "Paga escaneando un QR con tu app bancaria."
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:16
+#: includes/class-pvcodi-wc-gateway.php:19
 msgid "Pagar con CoDi® (Pey)"
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:17
+#: includes/class-pvcodi-wc-gateway.php:20
 msgid "Cobros CoDi® sin comisiones vía AWS + Pey."
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:34
+#: includes/class-pvcodi-wc-gateway.php:41
 msgid "Activar"
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:36
+#: includes/class-pvcodi-wc-gateway.php:43
 msgid "CoDi®"
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:40
+#: includes/class-pvcodi-wc-gateway.php:47
 msgid "Título"
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:45
+#: includes/class-pvcodi-wc-gateway.php:52
 msgid "Descripción"
 msgstr ""
 
 #. translators: %s: WooCommerce order number.
-#: includes/class-wc-gateway-pvc-codi.php:58
+#: includes/class-pvcodi-wc-gateway.php:71
 #, php-format
 msgid "Pedido %s"
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:64
+#: includes/class-pvcodi-wc-gateway.php:77
 msgid "No se pudo iniciar el cobro CoDi®. Intenta de nuevo."
 msgstr ""
 
-#: includes/class-wc-gateway-pvc-codi.php:71
+#: includes/class-pvcodi-wc-gateway.php:86
 msgid "Esperando pago CoDi®."
 msgstr ""
 
+#: includes/class-pvcodi-wc-gateway.php:168
+msgid "CoDi® rechazado: la referencia del webhook no coincide con el pedido."
+msgstr ""
+
+#: includes/class-pvcodi-wc-gateway.php:175
+msgid "CoDi® rechazado: la moneda del webhook no coincide con el pedido."
+msgstr ""
+
+#: includes/class-pvcodi-wc-gateway.php:187
+msgid "CoDi® rechazado: el monto del webhook no coincide con el pedido."
+msgstr ""
+
 #. translators: %s: CoDi charge ID.
-#: includes/class-wc-gateway-pvc-codi.php:122
+#: includes/class-pvcodi-wc-gateway.php:193
 #, php-format
 msgid "CoDi® confirmado. Charge: %s"
+msgstr ""
+
+#: includes/class-pvcodi-wc-gateway.php:209
+msgid "El cobro CoDi® falló."
+msgstr ""
+
+#: includes/class-pvcodi-wc-gateway.php:211
+msgid "El cobro CoDi® expiró o fue cancelado."
 msgstr ""

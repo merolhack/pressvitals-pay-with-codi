@@ -11,20 +11,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 
-final class WC_Gateway_PVC_CoDi_Blocks extends AbstractPaymentMethodType {
+final class PVCODI_WC_Gateway_Blocks extends AbstractPaymentMethodType {
 
 	/**
 	 * Identificador del método de pago.
 	 *
 	 * @var string
 	 */
-	protected $name = 'pvc_codi';
+	protected $name = 'pvcodi';
 
 	/**
 	 * Inicializa los ajustes de la pasarela.
 	 */
 	public function initialize(): void {
-		$this->settings = get_option( 'woocommerce_pvc_codi_settings', array() );
+		$this->settings = get_option( 'woocommerce_pvcodi_settings', array() );
 	}
 
 	/**
@@ -41,13 +41,13 @@ final class WC_Gateway_PVC_CoDi_Blocks extends AbstractPaymentMethodType {
 	 */
 	public function get_payment_method_script_handles(): array {
 		wp_register_script(
-			'pvc-wc-blocks',
-			PVC_URL . 'assets/js/pvc-wc-blocks.js',
+			'pvcodi-wc-blocks',
+			PVCODI_URL . 'assets/js/pvcodi-wc-blocks.js',
 			array( 'wc-blocks-registry', 'wc-settings', 'wp-element', 'wp-html-entities' ),
-			PVC_VERSION,
+			PVCODI_VERSION,
 			true
 		);
-		return array( 'pvc-wc-blocks' );
+		return array( 'pvcodi-wc-blocks' );
 	}
 
 	/**

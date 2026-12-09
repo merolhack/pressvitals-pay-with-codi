@@ -9,30 +9,47 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class PVC_AWS_Client {
+class PVCODI_AWS_Client {
 
+	/**
+	 * Obtiene la llave compartida desde constante o base de datos.
+	 */
 	public static function secret(): string {
+		if ( defined( 'PVCODI_SHARED_SECRET' ) ) {
+			return (string) PVCODI_SHARED_SECRET;
+		}
 		if ( defined( 'PVC_SHARED_SECRET' ) ) {
 			return (string) PVC_SHARED_SECRET;
 		}
-		return (string) get_option( 'pvc_shared_secret', '' );
+		return (string) get_option( 'pvcodi_shared_secret', '' );
 	}
 
+	/**
+	 * Obtiene la URL base del API Gateway.
+	 */
 	public static function base_url(): string {
-		return untrailingslashit( (string) get_option( 'pvc_api_url', '' ) );
+		return untrailingslashit( (string) get_option( 'pvcodi_api_url', '' ) );
 	}
 
+	/**
+	 * Firma una petición con HMAC-SHA256.
+	 */
 	public static function sign( string $timestamp, string $body, ?string $secret = null ): string {
 		return hash_hmac( 'sha256', $timestamp . '.' . $body, $secret ?? self::secret() );
 	}
 
 	/**
-	 * @return array|WP_Error Respuesta decodificada con clave 'code' y 'data'.
+	 * Ejecuta una petición HTTP firmada hacia AWS API Gateway.
+	 *
+	 * @param string $method Método HTTP.
+	 * @param string $path   Ruta del endpoint.
+	 * @param string $body   Cuerpo JSON opcional.
+	 * @return array|WP_Error Respuesta decodificada con claves 'code' y 'data'.
 	 */
 	private static function request( string $method, string $path, string $body = '' ) {
 		$base = self::base_url();
 		if ( '' === $base || '' === self::secret() ) {
-			return new WP_Error( 'pvc_not_configured', __( 'PressVitals CoDi no está configurado.', 'pressvitals-pay-with-codi' ) );
+			return new WP_Error( 'pvcodi_not_configured', __( 'PressVitals CoDi no está configurado.', 'pressvitals-pay-with-codi' ) );
 		}
 		$ts   = (string) time();
 		$args = array(
@@ -59,7 +76,9 @@ class PVC_AWS_Client {
 	}
 
 	/**
-	 * @param array $payload amount (PESOS, string), concept, wp_order_id, phone, wp_site_id.
+	 * Crea un cobro CoDi en AWS.
+	 *
+	 * @param array $payload Datos del cobro (amount, concept, wp_order_id, phone, wp_site_id).
 	 * @return array|WP_Error
 	 */
 	public static function create_charge( array $payload ) {
@@ -68,7 +87,12 @@ class PVC_AWS_Client {
 		return self::request( 'POST', '/v1/charges', wp_json_encode( $payload ) );
 	}
 
-	/** @return array|WP_Error */
+	/**
+	 * Consulta el estado de un cobro en AWS.
+	 *
+	 * @param string $charge_id Identificador del cobro.
+	 * @return array|WP_Error
+	 */
 	public static function get_status( string $charge_id ) {
 		return self::request( 'GET', '/v1/charges/' . rawurlencode( $charge_id ) );
 	}

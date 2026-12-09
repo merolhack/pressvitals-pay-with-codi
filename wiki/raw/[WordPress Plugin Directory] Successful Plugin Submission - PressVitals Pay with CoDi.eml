@@ -1,0 +1,203 @@
+Delivered-To: merolhack@gmail.com
+Received: by 2002:a05:7010:6f25:b0:56a:ea2e:23 with SMTP id ex37csp6994406mdb;
+        Tue, 8 Dec 2026 18:42:15 -0800 (PST)
+X-Received: by 2002:a05:6214:5349:b0:921:7f88:9af2 with SMTP id 6a1803df08f44-923c36d9116mr18262786d6.16.1796784135266;
+        Tue, 08 Dec 2026 18:42:15 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1796784135; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=DzqVHqJ1hgyVNH/puSOV0NXarQQVjtJn83Xih1ZnFMZuh+i7ciUyIcVnMxHYmndfi2
+         n/ie/dbNN3a9UtxPr3ZjkMJSVrIYraTJ8Ovy3BtBYWVTHk2xkH38mhr6/8hrYkNZXuvq
+         SZOGgJCcdIyySW8EvR7f4fjqb7lEkrR52DitvsqLuS7fYCHb3WktjIU/S3XsY75+PGh/
+         88F9obnDqLyoiNf9oonON72Ym/imzwg0f6TvTJ8iJ88OaEvW78eg70PhHjEydXhJv5S/
+         AlHr07e2ptHdzmcAzBA9PyZmY/E69EccF6uJHcncas2crzTodTCpYMIJiHpSJljQdh7l
+         aOEw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:mime-version:message-id:subject:from:to
+         :date:dkim-signature;
+        bh=BQ57pRfcjOa3ixC59uEmAN9CwSDj8XdglytGG1C2X8k=;
+        fh=40ltCNyKVLRL65VHQe8tInUEP06mMQeokt3MR1k1akI=;
+        b=kAFHmizceOA9eAkzvV1QP29fIR6rfFTQPWOiqDk/Zo3LpN+zw/Wz7h+QtC3cO2ZD+C
+         2TE3FQLVQKVce3+zpUpZd9P58lHBeuGqym2FNsZ+86npJsALf9SzAmq7Pioy3QQOdGVj
+         ip5FYV7CcXr7VG/icryzrrnJkKMKfN8osqU5ByAYEAXw20CyVFMi2KqVl8moPBtVdjsL
+         Boas4lU7Okbffjo7Sn7kBKnhzhRzKaMn8wqdkeAAVRUeRK7PFZiq8FTqujljtYlR9x3D
+         /GigU+JIbER3BvR+cABBl/JetMLLXUzetB3HKtuFAM8O+8OY94MU2W/3PrgbQpJ6L+qF
+         rOjg==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@wordpress.org header.s=wp2 header.b=WXlPBAaz;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of bounces@bounce.wordpress.org designates 66.6.42.147 as permitted sender) smtp.mailfrom=bounces@bounce.wordpress.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=wordpress.org
+Return-Path: <bounces@bounce.wordpress.org>
+Received: from smtp2.dca.wordpress.org (smtp2.dca.wordpress.org. [66.6.42.147])
+        by mx.google.com with ESMTPS id 6a1803df08f44-923c30daa75si13122506d6.218.2026.12.08.18.42.15
+        for <merolhack@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:42:15 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces@bounce.wordpress.org designates 66.6.42.147 as permitted sender) client-ip=66.6.42.147;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@wordpress.org header.s=wp2 header.b=WXlPBAaz;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of bounces@bounce.wordpress.org designates 66.6.42.147 as permitted sender) smtp.mailfrom=bounces@bounce.wordpress.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=wordpress.org
+Received: from web2.dca.wordpress.org (unknown [66.6.42.40])
+	by smtp2.dca.wordpress.org (Postfix) with ESMTP id 4jkg926TwFz20BF
+	for <merolhack@gmail.com>; Wed, 09 Dec 2026 02:42:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wordpress.org;
+	s=wp2; t=1796784134;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=BQ57pRfcjOa3ixC59uEmAN9CwSDj8XdglytGG1C2X8k=;
+	b=WXlPBAazheUocM3kDJqO7MCb0yZfU8WAyoPWeCFJP+EjmR56bGHagmxVI97iztWyc5y2JU
+	Az6cFrzBUqaUr4cIfd+wH1C1qFAWiDYFLVx513j5yG9VenLNk2EIN2SU56zewhFSSFPpSr
+	hPl/i4wOJdKXuZXZJQgH0ruMDl5/lw9jNMM0FTx5V7dOIo55KKIYDPzlnFmMkVwwTcchOY
+	z4mcGZ+TpX0AvVnItZp3/cyzTkgM87FG/mAto4W5Sif+ynlTygeh3ad1B8MEIOCc/vw18N
+	CVExeGZKwO8oDTxMs2f8Xn9eEvsaP7fduXJh9xPsF1BFZHW8iyPbYRRnEDbNZA==
+ARC-Seal: i=1; a=rsa-sha256; d=wordpress.org; s=wporg-arc1; cv=none;
+	t=1796784134;
+	b=jcbsQJG9R+vaXuO0uYa8poepiX9d6RPsR55Y/IXiBmBB6TgJ62dhNmxq8oc3/2h8ck14gW
+	vdJEewQeOzWfzfwugaatnJqcYmkKlbWZ5T/MKD4Vsp4jDywgh+Zrj/d4j/VyeRCgG58vcu
+	qOCctG7a2olbRk2FPf87NbFRHe9zURepsYjO8xoWlOZd3yHQcWRkMsnp3ZBU26/04Msx3N
+	+hmS7bzU/Phv9o/xyvmiDTda0fLUQmCKg0FKvkmu0PgIqn9a9N1MPKZwvgdJ9LWxQ+F9G9
+	mPkwq91khjCdkOhydyvQmhLzLU2EAVzmDSclfMR6hHsj4f79NqkDnprnpLrBzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=wordpress.org;
+	s=wporg-arc1; t=1796784134;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=BQ57pRfcjOa3ixC59uEmAN9CwSDj8XdglytGG1C2X8k=;
+	b=Y1I9IO3ibbPRrIRPC5t6HaLGs0pogOqo4OWkm7pwMin2evnraDh/yd2Ure3s/55y4Zy5Oz
+	4Y0QQ765zQJOPhSGrt+s212D09qIu9OEIFSdy9/cwIBm7Ib2EcFHlObzXZELKUavzsU1Sd
+	g9EWz9AIncj3J1PIFghAvapOIk1UzBgz3ERKPaPd8MZ4mGIu5e4YA67OGP6rEyYkxWcOq7
+	w3pybSlAm89NxUUI+rzZHzQItPVeIQZRXfpofu87ccwvMmfkE24azLCkhtBMdb8NGIE0aB
+	Uj/3oUxMywjPx4kzJF7YbdcuqBMBuy9/TPYDXnI/RWq5baVhs03g08nwu4Blvw==
+ARC-Authentication-Results: i=1;
+	smtp2.dca.wordpress.org;
+	none
+Received: by web2.dca.wordpress.org (Postfix, from userid 65534)
+	id DDCAC1141359; Wed, 09 Dec 2026 02:42:14 +0000 (UTC)
+Date: Wed, 9 Dec 2026 02:42:14 +0000
+To: merolhack@gmail.com
+From: WordPress Plugin Directory <plugins@wordpress.org>
+Subject: [WordPress Plugin Directory] Successful Plugin Submission - PressVitals Pay with CoDi
+Message-ID: <6cJHTVtgIBzlRfvUQyrssXEjjSYXnYDF5Y4TRNylzuk@wordpress.org>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="b1=_6cJHTVtgIBzlRfvUQyrssXEjjSYXnYDF5Y4TRNylzuk"
+Content-Transfer-Encoding: 8bit
+X-WP-Spam-Score: 0.30
+
+--b1=_6cJHTVtgIBzlRfvUQyrssXEjjSYXnYDF5Y4TRNylzuk
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Thank you for uploading PressVitals Pay with CoDi to the WordPress Plugin Directory. We will review your submission as soon as possible and send you a follow up email with the results.
+
+**Slug / Permalink**
+
+Based on your display name of PressVitals Pay with CoDi your plugin has been initially assigned the following permalink:
+https://wordpress.org/plugins/pressvitals-pay-with-codi/ _(please note: This URL will not be operational until your plugin review is approved)_
+
+You can customize this on the [Plugin Submission page](https://wordpress.org/plugins/developers/add/), if you were unable to do this, please reply with the details of what you would like your plugin slug to be.
+Once your plugin is approved, _we cannot change it_. If the slug listed [on the submission page](https://wordpress.org/plugins/developers/add/) is incorrect, please tell us as soon as possible; if that's correct, you do not need to contact us.
+Your plugin slug / permalink is subject to change once a human review is completed.
+
+**Review Process**
+
+Our volunteer team of reviewers endeavors to perform all reviews in a timely manner, we are unable to provide an exact date of when your plugin will be reviewed.
+
+We encourage all plugin authors to use [Plugin Check](https://wordpress.org/plugins/plugin-check/) to ensure that most basic issues are resolved first.
+Please note: Automated tools may have false positives, or may miss issues. Plugin Check and other tools cannot guarantee our reviewers won’t find an issue that requires fixing or clarification.
+
+Please refer to the [Plugin Submission page](https://wordpress.org/plugins/developers/add/) for:
+
+* Up-to-date details of the currently review queue length and estimated times.
+* Upload a new version of the plugin: In case you wish to update the files of your plugin submission before we begin with the review.
+
+**Guidelines**
+
+All plugins are required to abide by our Plugin Guidelines. Please ensure you have read and understand these.
+https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/
+
+A common issue encountered by plugin authors is that we require your accounts email address to remain operational, not to have autoresponders, and not mark our emails as spam.
+To reduce the possibility of this affecting you, please ensure you add `plugins@wordpress.org` to your address book / contact list.
+If you use an email forwarder, alias, or group mailing list, please ensure that address is added to the Allow list.
+
+**Other Questions or Concerns?**
+
+Please refer to our Frequently Asked Questions list here:
+https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/
+
+If your question is not covered by this email, the submission page, or the above FAQ, please respond to this email with your question.
+
+**Additionally...**
+
+Please make sure to follow our official blog, for updates related to the team and review requirement changes:
+https://make.wordpress.org/plugins/
+
+Reviews are currently in English only. We apologize for the inconvenience.
+
+If you have no questions, concerns, or comments, please do not reply to this email.
+
+--
+The WordPress Plugin Directory Team
+https://make.wordpress.org/plugins
+
+--b1=_6cJHTVtgIBzlRfvUQyrssXEjjSYXnYDF5Y4TRNylzuk
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<p>Thank you for uploading PressVitals Pay with CoDi to the WordPress Plugin Directory. We will review your submission as soon as possible and send you a follow up email with the results.</p>
+
+<p><strong>Slug / Permalink</strong></p>
+
+<p>Based on your display name of PressVitals Pay with CoDi your plugin has been initially assigned the following permalink:
+<a href="https://wordpress.org/plugins/pressvitals-pay-with-codi/">https://wordpress.org/plugins/pressvitals-pay-with-codi/</a> <em>(please note: This URL will not be operational until your plugin review is approved)</em></p>
+
+<p>You can customize this on the <a href="https://wordpress.org/plugins/developers/add/">Plugin Submission page</a>, if you were unable to do this, please reply with the details of what you would like your plugin slug to be.
+Once your plugin is approved, <em>we cannot change it</em>. If the slug listed <a href="https://wordpress.org/plugins/developers/add/">on the submission page</a> is incorrect, please tell us as soon as possible; if that's correct, you do not need to contact us.
+Your plugin slug / permalink is subject to change once a human review is completed.</p>
+
+<p><strong>Review Process</strong></p>
+
+<p>Our volunteer team of reviewers endeavors to perform all reviews in a timely manner, we are unable to provide an exact date of when your plugin will be reviewed.</p>
+
+<p>We encourage all plugin authors to use <a href="https://wordpress.org/plugins/plugin-check/">Plugin Check</a> to ensure that most basic issues are resolved first.
+Please note: Automated tools may have false positives, or may miss issues. Plugin Check and other tools cannot guarantee our reviewers won’t find an issue that requires fixing or clarification.</p>
+
+<p>Please refer to the <a href="https://wordpress.org/plugins/developers/add/">Plugin Submission page</a> for:</p>
+
+<ul>
+<li>Up-to-date details of the currently review queue length and estimated times.</li>
+<li>Upload a new version of the plugin: In case you wish to update the files of your plugin submission before we begin with the review.</li>
+</ul>
+
+<p><strong>Guidelines</strong></p>
+
+<p>All plugins are required to abide by our Plugin Guidelines. Please ensure you have read and understand these.
+<a href="https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/" rel="nofollow">https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/</a></p>
+
+<p>A common issue encountered by plugin authors is that we require your accounts email address to remain operational, not to have autoresponders, and not mark our emails as spam.
+To reduce the possibility of this affecting you, please ensure you add <code>plugins@wordpress.org</code> to your address book / contact list.
+If you use an email forwarder, alias, or group mailing list, please ensure that address is added to the Allow list.</p>
+
+<p><strong>Other Questions or Concerns?</strong></p>
+
+<p>Please refer to our Frequently Asked Questions list here:
+<a href="https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/" rel="nofollow">https://developer.wordpress.org/plugins/wordpress-org/plugin-developer-faq/</a></p>
+
+<p>If your question is not covered by this email, the submission page, or the above FAQ, please respond to this email with your question.</p>
+
+<p><strong>Additionally...</strong></p>
+
+<p>Please make sure to follow our official blog, for updates related to the team and review requirement changes:
+<a href="https://make.wordpress.org/plugins/" rel="nofollow">https://make.wordpress.org/plugins/</a></p>
+
+<p>Reviews are currently in English only. We apologize for the inconvenience.</p>
+
+<p>If you have no questions, concerns, or comments, please do not reply to this email.</p><p><hr>The WordPress Plugin Directory Team<br />
+<a href="https://make.wordpress.org/plugins" rel="nofollow">https://make.wordpress.org/plugins</a></p>
+
+
+--b1=_6cJHTVtgIBzlRfvUQyrssXEjjSYXnYDF5Y4TRNylzuk--
