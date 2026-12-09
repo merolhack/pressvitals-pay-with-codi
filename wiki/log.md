@@ -16,3 +16,5 @@
 ## [2026-12-09] audio+qa | Voiceover actualizado a Google Cloud TTS (es-US-Chirp3-HD-Orus, LINEAR16 48 kHz) con guión re-puntuado, capturas reales del Pedido #20 en app bancaria, masterización 2-pass (-14 LUFS, alimiter -1.5 dB) y verificación QA automatizada (cero clipping)
 ## [2026-12-09] wiki | Ingesta modular del pipeline de video 1080p (video-demo-bounty.md §6), audio Google Cloud TTS + QA (concepts/audio-tts-qa-pipeline.md) y corrección de dicción/encuadre 0:19 DynamoDB
 ## [2026-12-09] rule | AGENTS.md §4: limpieza obligatoria de contenedores Docker al terminar pruebas
+## [2026-12-09] deploy+verify | WP_CALLBACK_URL actualizado a https://dqro.mx/wp-json/pressvitals-codi/v1/webhook en .env y PeyCodiStack (us-east-2) vía CDK deploy; verificado en CreateChargeFn/PeyWebhookFn y endpoint REST en dqro.mx (HTTP 401 sin firma)
+## [2026-12-09] submit+wiki | Entrega oficial confirmada en https://pey.build/portal/projects (estado Enviado, WordPress Bounty, product=https://dqro.mx/demo-codi/, demo=https://youtu.be/UHWSXht0o9M) e ingestada en wiki/concepts/pey-build-bounty-submission.md
