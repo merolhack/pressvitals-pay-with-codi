@@ -106,3 +106,17 @@ Los archivos `*:Zone.Identifier` son metadatos NTFS que Windows genera al copiar
 3. `.env.example` es la **referencia obligatoria**: lista cada variable con valores de ejemplo falsos (`tu_llave_aqui`) y comentarios. Toda variable nueva se agrega a `.env.example` en el mismo cambio que la introduce.
 4. Prohibido hardcodear secretos. El código lee de variables de entorno (`os.environ`, `getenv()`), y los scripts hacen `set -a; source .env; set +a`.
 5. Si se detecta una credencial real en un archivo versionado o en el historial, se debe rotar de inmediato y purgarla.
+
+---
+
+## 8. Gestión de Perfiles MCP (Windows + Antigravity IDE)
+
+> **Nota:** Este procedimiento aplica únicamente en **Windows usando Antigravity IDE** (en otros IDEs o sistemas operativos el proceso cambia).
+
+1. **Al iniciar sesión o cambiar de workspace:** ejecutar en PowerShell:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File "C:\Users\lenin\.gemini\config\mcp_profile.ps1" -Profile auto -Workspace "\\wsl.localhost\ubuntu-20.04\home\merolhack\fl\pressvitals-pay-with-codi"
+   ```
+   (o el perfil explícito necesario, p. ej. `wordpress` cuando se audite el sitio con `chrome-devtools` o `core`/`python` para trabajo general).
+2. **Recarga solo si hay cambios:** si el script reporta `OK`, continuar sin recargar; si reporta `CHANGED`, notificar en una línea los servidores activados/desactivados para ejecutar **`Ctrl + Shift + P` → `Developer: Reload Window`** en Antigravity IDE.
+3. **Retorno al perfil ligero:** al concluir tareas web, media o research, regresar al perfil `core` o `python` para ahorrar tokens y memoria.
