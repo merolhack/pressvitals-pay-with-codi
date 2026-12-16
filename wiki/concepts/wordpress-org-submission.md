@@ -44,6 +44,15 @@ confidence: high
 
 ## Aprobación oficial y despliegue SVN v1.0.1 (2026-12-16)
 - **Review ID:** `APPROVED pressvitals-pay-with-codi/merolhack/9Dec26/T2 16Dec26/4.4 (P0TDX425042HGN)`.
-- **SVN URL:** `https://plugins.svn.wordpress.org/pressvitals-pay-with-codi` (usuario `merolhack`, contraseña SVN compartida por cuenta).
-- **Despliegue automatizado:** GitHub Release `1.0.1` + workflow `Deploy to WordPress.org` (run `49860459196`) -> `trunk/`, `tags/1.0.1/` y `assets/` desplegados.
-- **Verificación post-release:** `https://wordpress.org/plugins/pressvitals-pay-with-codi/` (`HTTP 200 OK`) y `api.wordpress.org/plugins/info/1.2/` (`version: 1.0.1`, `download_link` activo). Propagación CDN/buscador hasta 72 h; `update-check/1.1/` caché 15–60 min.
+- **SVN URL:** `https://plugins.svn.wordpress.org/pressvitals-pay-with-codi` (usuario `merolhack`).
+- **Política de credenciales SVN y notificaciones:**
+  - La contraseña SVN de WordPress.org es independiente de la contraseña web, pero **compartida por cuenta** (`merolhack`) entre todos los repositorios del mismo autor (`pressvitals-pay-with-codi` y `pressvitals-site-auditor`).
+  - Respaldada en `.env` (ignorado por Git y `.distignore`) y documentada con placeholder en `.env.example` en ambos repositorios.
+  - Whitelist de `plugins@wordpress.org` verificada en Gmail (correos oficiales llegan directo a Inbox).
+  - Correos crudos protegidos con `wiki/raw/*.eml` en `.gitignore`.
+- **Despliegue automatizado:** GitHub Release `1.0.1` + workflow `Deploy to WordPress.org` (run `49860459196`) -> `trunk/`, `tags/1.0.1/` y `assets/` desplegados (`SVN tags/1.0.1/` y `assets/` -> `HTTP 200 OK`).
+- **Verificación post-release y en vivo (`dqro.mx`):**
+  - `https://wordpress.org/plugins/pressvitals-pay-with-codi/` -> `HTTP 200 OK`.
+  - `api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=pressvitals-pay-with-codi` -> `version: 1.0.1`, `tested: 7.2`, `download_link` activo.
+  - `https://dqro.mx/wp-admin/plugin-install.php?s=PressVitals+Pay+with+CoDi&tab=search&type=term`: ya indexado y visible (`1 elemento`, `PressVitals Pay with CoDi 1.0.1`, autor `merolhack`, `Compatible con tu versión de WordPress`). En `https://dqro.mx/wp-admin/plugins.php` sigue activa la versión `1.0.0` sin aviso de actualización aún (caché de `update-check/1.1` de 15–60 min); `https://dqro.mx/demo-codi/` responde `HTTP 200 OK` (no desinstalar/borrar el plugin en `dqro.mx` para preservar las opciones `pvcodi_*`).
+- **Siguientes mejoras (i18n):** aportar traducción `es_MX` en GlotPress (`https://translate.wordpress.org/projects/wp-plugins/pressvitals-pay-with-codi/`).

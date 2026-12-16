@@ -23,3 +23,4 @@
 
 ## [2026-12-16] release+ci | Aprobación oficial WordPress.org (P0TDX425042HGN) y primer despliegue SVN v1.0.1 (run 49860459196, HTTP 200 en wp.org y Plugin Info API); .env.example (SVN), .gitignore (wiki/raw/*.eml), plugin-check en ci.yml y wiki actualizados
 ## [2026-12-16] ci+docs | HISTORY.md v1.0.1, scripts/bump-version.sh, job PHPCS (WordPress-Core) en ci.yml y trigger push de readme/assets en deploy.yml
+## [2026-12-16] verify+wiki | Verificación en vivo en dqro.mx (plugins.php v1.0.0 activa, plugin-install.php ya indexa v1.0.1 en WP.org, demo-codi HTTP 200), whitelist Gmail confirmada e ingesta modular en wiki/concepts/wordpress-org-submission.md, github-actions-ci-cd.md e index.md
