@@ -54,5 +54,8 @@ confidence: high
 - **Verificación post-release y en vivo (`dqro.mx`):**
   - `https://wordpress.org/plugins/pressvitals-pay-with-codi/` -> `HTTP 200 OK`.
   - `api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=pressvitals-pay-with-codi` -> `version: 1.0.1`, `tested: 7.2`, `download_link` activo.
-  - `https://dqro.mx/wp-admin/plugin-install.php?s=PressVitals+Pay+with+CoDi&tab=search&type=term`: ya indexado y visible (`1 elemento`, `PressVitals Pay with CoDi 1.0.1`, autor `merolhack`, `Compatible con tu versión de WordPress`). En `https://dqro.mx/wp-admin/plugins.php` sigue activa la versión `1.0.0` sin aviso de actualización aún (caché de `update-check/1.1` de 15–60 min); `https://dqro.mx/demo-codi/` responde `HTTP 200 OK` (no desinstalar/borrar el plugin en `dqro.mx` para preservar las opciones `pvcodi_*`).
+  - `https://dqro.mx/wp-admin/plugin-install.php?s=PressVitals+Pay+with+CoDi&tab=search&type=term`: ya indexado y visible (`1 elemento`, `PressVitals Pay with CoDi 1.0.1`, autor `merolhack`, `Compatible con tu versión de WordPress`).
+  - `https://dqro.mx/wp-admin/plugins.php`: actualizado *in-place* a **`Versión 1.0.1`** (`Reemplazar el actual con el subido`), conservando todas las opciones migradas (`pvc_*` -> `pvcodi_*`).
+  - `https://dqro.mx/wp-admin/options-general.php?page=pvcodi-settings`: **Probar conexión con AWS** -> `pvcodi_test=ok`.
+  - `https://dqro.mx/demo-codi/`: `HTTP 200 OK`, widget renderizado, clic en **Pagar $0.01 MXN con CoDi®** generó QR CoDi® dinámico (`data:image/png;base64,...`) + temporizador `09:54` sin errores en consola JS.
 - **Siguientes mejoras (i18n):** aportar traducción `es_MX` en GlotPress (`https://translate.wordpress.org/projects/wp-plugins/pressvitals-pay-with-codi/`).
