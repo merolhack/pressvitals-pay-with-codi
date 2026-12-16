@@ -2,12 +2,12 @@
 #
 # One-time setup in the repo (Settings -> Secrets and variables -> Actions):
 #   - SVN_USERNAME : WordPress.org committer username
-#   - SVN_PASSWORD : WordPress.org account password
+#   - SVN_PASSWORD : WordPress.org SVN password (Account & Security -> SVN credentials)
 #
 # Release flow:
-#   1. Bump the version in pressvitals-pay-with-codi.php (header + PVC_VERSION)
+#   1. Bump the version in pressvitals-pay-with-codi.php (header + PVCODI_VERSION)
 #      and readme.txt (Stable tag), and add a Changelog entry.
-#   2. Commit, push, and publish a GitHub Release whose tag matches the version (e.g. 1.0.0).
+#   2. Commit, push, and publish a GitHub Release whose tag matches the version (e.g. 1.0.1).
 #   3. The action pushes /trunk, /tags/<version>, and /assets (from .wordpress-org/)
 #      to https://plugins.svn.wordpress.org/pressvitals-pay-with-codi.
 

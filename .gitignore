@@ -56,6 +56,9 @@ wp-config.php
 .env.*
 !.env.example
 
+# Raw emails with personal headers
+wiki/raw/*.eml
+
 # Python/CDK/Node
 .venv/
 __pycache__/

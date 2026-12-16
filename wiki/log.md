@@ -20,3 +20,5 @@
 ## [2026-12-09] submit+wiki | Entrega oficial confirmada en https://pey.build/portal/projects (estado Enviado, WordPress Bounty, product=https://dqro.mx/demo-codi/, demo=https://youtu.be/UHWSXht0o9M) e ingestada en wiki/concepts/pey-build-bounty-submission.md
 ## [2026-12-09] security+qa | v1.0.1: migración de prefijos pvc_ -> pvcodi_ / PVC_ -> PVCODI_ (con migración automática de opciones), status_token HMAC con expiración + idempotencia y verificación de orden/monto en REST, validación estricta PAID + monto/moneda/referencia en webhook; 18/18 pytest (AWS+BDD), PCP 0 errores, ZIP dist/pressvitals-pay-with-codi-1.0.1.zip generado (sin commit/push)
 ## [2026-12-09] wiki+release | PHPCS WordPress-Core 8/8 (0 errores/warnings en Docker composer:2), ZIP v1.0.1 (22,434 bytes) subido a WordPress.org, codebase-memory reindexado e ingesta modular en wiki/concepts/wordpress-org-submission.md y wiki/index.md
+
+## [2026-12-16] release+ci | Aprobación oficial WordPress.org (P0TDX425042HGN) y primer despliegue SVN v1.0.1 (run 49860459196, HTTP 200 en wp.org y Plugin Info API); .env.example (SVN), .gitignore (wiki/raw/*.eml), plugin-check en ci.yml y wiki actualizados

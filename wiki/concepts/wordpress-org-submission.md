@@ -1,7 +1,7 @@
 ---
 title: Envío y publicación en WordPress.org Plugin Directory
 tags: [wordpress, wporg, pcp, release, svn]
-updated: 2026-12-09
+updated: 2026-12-16
 sources: [plugin-wordpress/pressvitals-pay-with-codi/readme.txt, scripts/build-zip.py, .github/workflows/deploy.yml]
 confidence: high
 ---
@@ -41,3 +41,9 @@ confidence: high
   - PHPCS (`WordPress-Core` vía contenedor efímero `composer:2` + `wp-coding-standards/wpcs 3.4.1`): `8/8` archivos, `0` errores, `0` warnings.
   - Paquete `dist/pressvitals-pay-with-codi-1.0.1.zip` (`22,434` bytes, `19` entradas) subido en `wordpress.org/plugins/developers/add/` (`19-01-42_pressvitals-pay-with-codi-1.0.1.zip`) y respondido sobre el hilo HelpScout `Review in Progress`.
   - Grafo `codebase-memory` (`home-merolhack-fl-pressvitals-pay-with-codi`) actualizado en modo `full` (`586` nodos, `1,109` aristas).
+
+## Aprobación oficial y despliegue SVN v1.0.1 (2026-12-16)
+- **Review ID:** `APPROVED pressvitals-pay-with-codi/merolhack/9Dec26/T2 16Dec26/4.4 (P0TDX425042HGN)`.
+- **SVN URL:** `https://plugins.svn.wordpress.org/pressvitals-pay-with-codi` (usuario `merolhack`, contraseña SVN compartida por cuenta).
+- **Despliegue automatizado:** GitHub Release `1.0.1` + workflow `Deploy to WordPress.org` (run `49860459196`) -> `trunk/`, `tags/1.0.1/` y `assets/` desplegados.
+- **Verificación post-release:** `https://wordpress.org/plugins/pressvitals-pay-with-codi/` (`HTTP 200 OK`) y `api.wordpress.org/plugins/info/1.2/` (`version: 1.0.1`, `download_link` activo). Propagación CDN/buscador hasta 72 h; `update-check/1.1/` caché 15–60 min.
