@@ -22,3 +22,4 @@
 ## [2026-12-09] wiki+release | PHPCS WordPress-Core 8/8 (0 errores/warnings en Docker composer:2), ZIP v1.0.1 (22,434 bytes) subido a WordPress.org, codebase-memory reindexado e ingesta modular en wiki/concepts/wordpress-org-submission.md y wiki/index.md
 
 ## [2026-12-16] release+ci | Aprobación oficial WordPress.org (P0TDX425042HGN) y primer despliegue SVN v1.0.1 (run 49860459196, HTTP 200 en wp.org y Plugin Info API); .env.example (SVN), .gitignore (wiki/raw/*.eml), plugin-check en ci.yml y wiki actualizados
+## [2026-12-16] ci+docs | HISTORY.md v1.0.1, scripts/bump-version.sh, job PHPCS (WordPress-Core) en ci.yml y trigger push de readme/assets en deploy.yml

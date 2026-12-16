@@ -62,3 +62,20 @@ jobs:
         uses: wordpress/plugin-check-action@v1
         with:
           build-dir: 'plugin-wordpress/pressvitals-pay-with-codi'
+
+  phpcs:
+    name: PHPCS (WordPress Coding Standards)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+      - name: Install WPCS
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --dev wp-coding-standards/wpcs:^3.0 --no-progress
+      - name: Run PHPCS
+        run: "$(composer global config bin-dir --absolute)/phpcs" --standard=phpcs.xml

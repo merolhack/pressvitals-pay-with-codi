@@ -1,5 +1,16 @@
 # History & Changelog
 
+## 2026-12-16 (v1.0.1 — WordPress.org Approval, SVN Launch & Security Hardening)
+- **WordPress.org Directory Launch**:
+  - Approved by the WordPress.org Plugins Team (`Review ID: P0TDX425042HGN`) and deployed to official SVN (`trunk/`, `tags/1.0.1/`, `assets/`) via GitHub Release `1.0.1` (`Deploy to WordPress.org` run `49860459196`).
+  - Verified live at `https://wordpress.org/plugins/pressvitals-pay-with-codi/` (`HTTP 200 OK`) and `api.wordpress.org/plugins/info/1.2/`.
+- **Security & Standards Hardening (`v1.0.1`)**:
+  - Migrated all global classes, options, transients, meta keys, and asset handles to unique `pvcodi_` / `PVCODI_` prefixes with automatic one-time option migration.
+  - Added HMAC-signed expiring `status_token` verification on `/status/{id}`, order/amount/ownership + idempotency checks on `/create`, and strict `PAID`-only webhook completion with amount/currency/order matching.
+- **CI/CD & Repository Hygiene**:
+  - Added automated `WordPress Plugin Check (PCP)` (`wordpress/plugin-check-action@v1`) and `PHPCS (WordPress-Core)` jobs to `.github/workflows/ci.yml`.
+  - Added `scripts/bump-version.sh`, re-enabled `push` asset/readme sync in `.github/workflows/deploy.yml`, added `SVN_USERNAME`/`SVN_PASSWORD` to `.env.example`, and ignored `wiki/raw/*.eml` in `.gitignore`.
+
 ## 2026-12-05 (v1.0.0 — WordPress.org Distribution, PHPCS Compliance & SVN CI/CD)
 - **WordPress-Core & i18n Compliance**:
   - Updated plugin headers (`Requires at least: 6.0`, `Requires PHP: 7.4`, `Domain Path: /languages`) in `pressvitals-pay-with-codi.php`.
