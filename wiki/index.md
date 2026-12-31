@@ -9,3 +9,7 @@
 - [concepts/pey-build-bounty-submission.md](concepts/pey-build-bounty-submission.md): confirmación de envío en `pey.build`, entregables (`dqro.mx/demo-codi/`, YouTube, repo) y reglas del WordPress Bounty.
 - [concepts/github-actions-ci-cd.md](concepts/github-actions-ci-cd.md): CI de 4 jobs (pytest, lint, PCP, PHPCS), deploy SVN, `bump-version.sh` y regla PowerShell `stdin` sin `\r\n`.
 - raw/ (inmutable): pey_llms.txt, pey_openapi.json, ref_pey_skill_codi.md, ref_pey_http_lambda.py, ref_ensayo_real.md, ref_standard_webhooks.ts, correos .eml de WordPress.org y antigravity-prompt-pressvitals-wporg-security.md.
+
+## Income Automation & Passive-Income Validation
+- [passive-income-validation-prompt.md](passive-income-validation-prompt.md) — Validation prompt (`2026-12-31`)
+- [passive-income-validation-response.md](passive-income-validation-response.md) — Grounded Gemini Notebook validation response (`2026-12-31`)
