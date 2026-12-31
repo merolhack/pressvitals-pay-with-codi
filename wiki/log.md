@@ -25,3 +25,12 @@
 ## [2026-12-16] ci+docs | HISTORY.md v1.0.1, scripts/bump-version.sh, job PHPCS (WordPress-Core) en ci.yml y trigger push de readme/assets en deploy.yml
 ## [2026-12-16] verify+wiki | Verificación en vivo en dqro.mx (plugins.php v1.0.0 activa, plugin-install.php ya indexa v1.0.1 en WP.org, demo-codi HTTP 200), whitelist Gmail confirmada e ingesta modular en wiki/concepts/wordpress-org-submission.md, github-actions-ci-cd.md e index.md
 ## [2026-12-16] upgrade+verify | dqro.mx actualizado in-place a v1.0.1 (migración automática pvc_->pvcodi_, AWS test pvcodi_test=ok, QR CoDi $0.01 MXN generado en vivo en /demo-codi/ sin errores JS) y wiki actualizada
+
+## 2026-12-31 — Iteration 1 & 2 Audit (Local Only)
+- **Iter 1:** Audited 8 WordPress/WooCommerce plugin PHP files, preserved 3 pre-existing dirty shell scripts.
+- **Iter 2:** Verified `php -l` on PHP `8.3.38` → **8/8 files OK**. No publish/push.
+
+## 2026-12-31 — Passive-Income Validation (Gemini Notebook, Local Only)
+- Prompt saved: `wiki/passive-income-validation-prompt.md`
+- Actual Notebook response saved: `wiki/passive-income-validation-response.md` (14681 chars, Notebook ID `pressvitals-pay-with-codi-priv`).
+- Private Notebook only; no purchases, publishing, pushing, or submissions.
