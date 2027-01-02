@@ -34,3 +34,8 @@
 - Prompt saved: `wiki/passive-income-validation-prompt.md`
 - Actual Notebook response saved: `wiki/passive-income-validation-response.md` (14681 chars, Notebook ID `pressvitals-pay-with-codi-priv`).
 - Private Notebook only; no purchases, publishing, pushing, or submissions.
+
+## [2027-01-02] test+wiki | Cobertura unitaria check_status y sincronización de wiki BDD (pvcodi_)
+- Agregadas 4 pruebas unitarias offline para `infra-aws/lambdas/check_status/handler.py` en `infra-aws/tests/test_lambdas.py` (401 sin firma, 400 sin `charge_id`, 404 no encontrado, `PENDING` expirado → `EXPIRED`, `PAID` con `paid_at`).
+- Actualizados `wiki/concepts/bdd-testing-suite.md` y `wiki/index.md` tras migración v1.0.1 (`pvc_` → `pvcodi_`, `PVCODI_WC_Gateway_Blocks`, matriz no-PAID, conteo 22 tests recolectados: 13 BDD + 9 AWS).
+- Preservados los 3 scripts dirty preexistentes fuera de commit.
